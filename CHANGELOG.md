@@ -1,0 +1,16 @@
+# 更新日志（Changelog）
+
+本文件记录 `ai-coding-skills` 的主要版本演进。
+
+## [1.0.0] - 2026-12-13
+
+### 新增与整合
+- 建立跨 Agent（Antigravity / Claude Code / Codex / Cursor）统一的按需技能合集仓库，采用标准 `skills/<skill-name>/` 目录布局，与 [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit) v2.0 四层架构配套。
+- 整合原独立工具 `safe-delete`（零依赖 Node.js 安全删除守护脚本、6 道硬熔断、`plan`/`apply`/`trash` 校验令牌、系统回收站与回归测试）至 `skills/safe-delete/`，作为唯一权威维护源。
+- 收录 `skills/local-git-backup/`（纯本地 `git bundle` 打包校验 + `.gitignore` 三类素材盘点与敏感文件加密提醒）。
+- 新增 4 个从通用开发实践中抽离并升级的按需工作流技能：
+  - `skills/interaction-audit/`：脱离具体项目绑定的通用双轨只读交互巡检（轨道 A 存量源码排雷 + 轨道 B 通用产品体验缺口审视）；
+  - `skills/project-cleanup/`：两拍全项目清理（先只读盘点分级清单，确认后经 `safe-delete` 清理并实跑验证）；
+  - `skills/api-integration/`：上游接口全量盘点、修订溯源、四类差异对照表与《对接说明》瘦身；
+  - `skills/session-handoff/`：只读核实 Git 真实基线并生成标准五段式可粘贴新会话开场白。
+- 新增零依赖元数据与契约校验套件 `scripts/validate-skills.test.mjs`，纳入 `npm test` 与 GitHub Actions CI；双语 README 配套 `safe-delete` 与 `interaction-audit` 高清中文流程图及其他核心工作流 Mermaid 图。

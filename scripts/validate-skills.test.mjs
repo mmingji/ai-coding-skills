@@ -1,0 +1,113 @@
+/**
+ * ai-coding-skills 仓库结构与元数据自动校验测试（零外部依赖，基于 node:test）
+ *
+ * 职责：
+ * 1. 确保全部 6 个核心技能目录及 SKILL.md 存在且采用 UTF-8 无 BOM 编码；
+ * 2. 校验每个 SKILL.md 的 YAML Frontmatter 合规，name 与目录名严格一致，description 非空；
+ * 3. 校验带脚本技能 safe-delete 的运行脚本与保护样例文件完整；
+ * 4. 校验关键契约（如 interaction-audit 双轨只读声明）与文档无未替换占位符。
+ */
+
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, "..");
+const SKILLS_DIR = path.join(REPO_ROOT, "skills");
+
+const EXPECTED_SKILLS = [
+  "api-integration",
+  "interaction-audit",
+  "local-git-backup",
+  "project-cleanup",
+  "safe-delete",
+  "session-handoff",
+];
+
+/**
+ * 解析 SKILL.md 顶部 YAML Frontmatter 的基础键值（name / description）。
+ */
+function parseFrontmatter(content) {
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  if (!match) return null;
+  const fields = {};
+  for (const rawLine of match[1].split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const sepIndex = line.indexOf(":");
+    if (sepIndex <= 0) continue;
+    const key = line.slice(0, sepIndex).trim();
+    const value = line.slice(sepIndex + 1).trim();
+    fields[key] = value;
+  }
+  return fields;
+}
+
+/**
+ * 检查文件首字节是否存在 UTF-8 BOM（0xEF 0xBB 0xBF）。
+ */
+function hasUtf8Bom(filePath) {
+  const buf = fs.readFileSync(filePath);
+  return buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
+}
+
+test("skills/ 目录完整包含全部 6 个约定技能", () => {
+  assert.equal(fs.existsSync(SKILLS_DIR), true, "缺少 skills/ 目录");
+  const actual = fs
+    .readdirSync(SKILLS_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+  assert.deepEqual(actual, EXPECTED_SKILLS);
+});
+
+test("全部技能的 SKILL.md 编码无 BOM 且 Frontmatter 元数据合规", () => {
+  for (const skillName of EXPECTED_SKILLS) {
+    const skillFile = path.join(SKILLS_DIR, skillName, "SKILL.md");
+    assert.equal(fs.existsSync(skillFile), true, `缺少 ${skillName}/SKILL.md`);
+    assert.equal(hasUtf8Bom(skillFile), false, `${skillName}/SKILL.md 不应含 UTF-8 BOM`);
+
+    const content = fs.readFileSync(skillFile, "utf8");
+    const fm = parseFrontmatter(content);
+    assert.ok(fm, `${skillName}/SKILL.md 缺少合法 YAML Frontmatter`);
+    assert.equal(fm.name, skillName, `${skillName}/SKILL.md 的 name 必须与目录名一致`);
+    assert.ok(fm.description && fm.description.length >= 12, `${skillName}/SKILL.md 缺少有效 description`);
+    assert.equal(content.includes("<your-skills-repo>"), false, `${skillName}/SKILL.md 不应残留占位符`);
+  }
+});
+
+test("safe-delete 技能脚本、测试与保护示例文件完整", () => {
+  const required = [
+    path.join(SKILLS_DIR, "safe-delete", "scripts", "safe-delete.mjs"),
+    path.join(SKILLS_DIR, "safe-delete", "scripts", "safe-delete.test.mjs"),
+    path.join(SKILLS_DIR, "safe-delete", ".safe-delete-protect.example"),
+    path.join(REPO_ROOT, "assets", "safe-delete-flow.png"),
+    path.join(REPO_ROOT, "assets", "interaction-audit-flow.png"),
+  ];
+  for (const filePath of required) {
+    assert.equal(fs.existsSync(filePath), true, `缺少必需文件：${path.relative(REPO_ROOT, filePath)}`);
+  }
+});
+
+test("interaction-audit 保持双轨只读核心契约", () => {
+  const content = fs.readFileSync(
+    path.join(SKILLS_DIR, "interaction-audit", "SKILL.md"),
+    "utf8",
+  );
+  assert.ok(content.includes("严格只读"), "interaction-audit 必须声明严格只读红线");
+  assert.ok(content.includes("轨道 A"), "interaction-audit 必须包含轨道 A");
+  assert.ok(content.includes("轨道 B"), "interaction-audit 必须包含轨道 B");
+});
+
+test("根目录双语文档存在、无 BOM 且不含占位链接", () => {
+  for (const docName of ["README.md", "README.en.md", "CHANGELOG.md", "CONTRIBUTING.md"]) {
+    const docPath = path.join(REPO_ROOT, docName);
+    assert.equal(fs.existsSync(docPath), true, `缺少根目录文档：${docName}`);
+    assert.equal(hasUtf8Bom(docPath), false, `${docName} 不应含 UTF-8 BOM`);
+    const content = fs.readFileSync(docPath, "utf8");
+    assert.equal(content.includes("<your-skills-repo>"), false, `${docName} 不应残留占位符`);
+  }
+});

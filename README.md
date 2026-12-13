@@ -1,0 +1,211 @@
+# ai-coding-skills
+
+<p align="left">
+  <strong>简体中文</strong> | <a href="./README.en.md">English</a>
+</p>
+
+<p align="left">
+  <a href="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml"><img src="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/Skills-6%20Modular-blue.svg" alt="6 Modular Skills">
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D18%20(safe--delete)-brightgreen.svg" alt="Node.js >= 18">
+  <img src="https://img.shields.io/badge/Dependencies-0-success.svg" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
+</p>
+
+一套**跨 AI 编程 Agent 通用的按需技能合集（Agent Skills）**，作为 [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit) 四层架构中的**第二层（按需加载层）**独立维护。
+
+涵盖安全删除守护脚本（工作区围栏 + 6 道硬熔断 + 校验令牌 + 系统回收站）、纯本地 Git 归档备份、脱离项目绑定的通用双轨交互巡检、两拍全项目清理、上游接口对接调研与标准五段式会话交接开场白。
+
+兼容 **Antigravity、Claude Code、Codex、Cursor** 等所有支持标准 `skills/<skill-name>/SKILL.md` 规范的开发工具。
+
+---
+
+## 为什么采用独立的按需 Skills 仓库？
+
+主流 AI 编程工具对 Skills 遵循 **Progressive Disclosure（渐进式披露）** 机制：每轮会话默认仅扫描各技能 `SKILL.md` 头部的 `name` 与一句 `description`，只有命中对应场景时才读取完整正文。
+
+将带脚本工具与低频长流程收口到独立合集仓库后：
+- 全局常驻规约 `AGENTS.md` 得以保持极简聚焦，核心安全红线不被低频细则稀释；
+- 克隆本仓库一次，即可离线装齐全部 6 项跨项目技能（含零依赖安全删除脚本），无需跨多个仓库拼装。
+
+---
+
+## 全部 6 项技能清单
+
+| Skill 名称 | 权限属性 | 核心能力与边界 | 典型触发场景 | 直达文件 |
+| --- | --- | --- | --- | --- |
+| `safe-delete` | 写操作（回收站 + 6 道硬熔断） | 零依赖 Node.js 守护脚本（`plan` / `apply` / `trash`），强制工作区围栏、防软链穿透、保护 `.git`/`.env`/密钥并送入操作系统回收站，无回收站接口时直接中止绝不永久删除 | 任意文件或目录删除时强制触发 | [`SKILL.md`](./skills/safe-delete/SKILL.md) · [`safe-delete.mjs`](./skills/safe-delete/scripts/safe-delete.mjs) |
+| `local-git-backup` | 只读核查 + 打包归档 | 校验工作区洁净度后用 `git bundle` 打包完整提交历史并 `verify` 校验，同时盘点 `.gitignore` 中的不可再生素材、可重建缓存与需加密敏感文件 | 阶段归档、迁移或本地冷备份 | [`SKILL.md`](./skills/local-git-backup/SKILL.md) |
+| `interaction-audit` | **严格只读** | **通用双轨全盘交互巡检（分开汇报、不改代码）**：<br>① **轨道 A（存量排雷）**：按用户多步路径源码取证查状态联动、残留、三态分离、时区、回滚与并发，P0/P1/P2 分级附源码依据；<br>② **轨道 B（脱离现状的通用体验审视）**：沿「首次上手 → 日常高频 → 长期留存」从 5 个项目无关维度单列刚需缺口与改动量级（小/中/大）供拍板 | 核心功能跑通后、提测前或评估体验断层 | [`SKILL.md`](./skills/interaction-audit/SKILL.md) |
+| `project-cleanup` | 两拍读写清理（删文件须确认） | **全项目扫一遍**：第一拍只读扫描无用文件、死代码、失真注释、乱码与过时文档并分级汇报；第二拍确认后经 `safe-delete` 清理并实跑全套验证 | 大重构收尾、阶段合并或清理代码债 | [`SKILL.md`](./skills/project-cleanup/SKILL.md) |
+| `api-integration` | 只读调研 + 建档 | **上游对接与调研**：全量通扫上游文档（禁猜名检索冒充全量）、修订溯源、维护四类差异对照表（双方都有 / 上游有我方未接 / 我方有上游没有 / 都没有）并定期瘦身《对接说明》 | 接入第三方 API 或上游对接包更新 | [`SKILL.md`](./skills/api-integration/SKILL.md) |
+| `session-handoff` | **严格只读** | **会话交接开场白**：实测核对相关仓库路径、分支、最新提交与洁净度，输出简洁可粘贴的标准五段式新会话开场白 | 长会话收口、上下文变重或跨天切主题 | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
+
+---
+
+## 快速安装
+
+使用 `safe-delete` 脚本需本机已安装 **Node.js `>= 18`**（零第三方 npm 依赖）；其余 5 项为纯 Markdown 工作流，无运行时依赖。
+
+### 1. 克隆本仓库
+
+```bash
+git clone https://github.com/mmingji/ai-coding-skills.git
+cd ai-coding-skills
+```
+
+### 2. 复制到全局（推荐）或单项目技能目录
+
+将 `skills/` 下的全部或所需子目录复制到对应 Agent 的技能发现目录即可自动生效：
+- **全局生效**：`~/.agents/skills/`（Windows 为 `%USERPROFILE%\.agents\skills\`）
+- **单项目生效**：`<你的项目根目录>/.agents/skills/`
+
+**Windows (PowerShell) 一键安装全部 6 项到全局：**
+
+```powershell
+$dest = "$env:USERPROFILE\.agents\skills"
+New-Item -ItemType Directory -Path $dest -Force | Out-Null
+Get-ChildItem ".\skills" -Directory | ForEach-Object {
+  Copy-Item $_.FullName -Destination (Join-Path $dest $_.Name) -Recurse -Force
+}
+```
+
+**macOS / Linux 一键安装全部 6 项到全局：**
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+cp -R ./skills/* "$HOME/.agents/skills/"
+```
+
+> 若只需按需安装某一项（例如仅安装 `safe-delete`），只复制对应的单个子目录即可（如 `skills/safe-delete/` → `~/.agents/skills/safe-delete/`）。
+
+### 3. 强烈建议：在全局 `AGENTS.md` 中保留两条轻量触发钩子
+
+因为 Skills 采用渐进式按需加载，用户主动说出关键词（如“全盘交互巡检”“全项目扫一遍”）时 AI 会自动翻阅对应 `SKILL.md`；但以下两类场景属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md` 或 `~/.claude/CLAUDE.md`）中保留简短常驻钩子：
+
+1. **强制拉起 `safe-delete`**：明确所有文件与目录删除均须经全局 `safe-delete` 技能走回收站与熔断执行（禁裸用 `Remove-Item`/`rm`/`del`/`rd`）；
+2. **主动提醒切换新会话（可选）**：若希望 AI 在阶段收口、上下文压缩或反复返工时主动询问是否生成交接稿，可在全局规约保留一行极简触发句指向 `session-handoff`。
+
+完整的常驻规约模板请参阅配套仓库：[ai-coding-starter-kit · templates/AGENTS.md](https://github.com/mmingji/ai-coding-starter-kit/blob/main/templates/AGENTS.md)。
+
+---
+
+## 核心工具详解：`safe-delete` 安全删除守护脚本
+
+![safe-delete 安全删除与熔断流程图](./assets/safe-delete-flow.png)
+
+### 三种运行模式与默认熔断阈值
+
+| 模式 | 适用场景 | 确认与校验机制 | 默认上限 | 能否跳过保护清单 |
+| --- | --- | --- | --- | --- |
+| `plan` | 既有源码、正式测试、用户文件、来源不明文件、大批量清理 | **只读预演，输出真实绝对路径清单与 8 位 SHA-256 校验令牌** | `50` 条目 / `100 MB`（可显式放宽） | 仅人工确认后传 `--allow-protected`（`.git` 永不可跳过） |
+| `apply` | 用户确认后零改写原样执行 `plan` 固化清单 | **凭 `--plan` + `--token` 执行（15 分钟有效）** | 继承已确认计划并在执行前二次复核 | 继承已确认计划 |
+| `trash` | 豁免确认的少量本轮 AI 自建临时脚本与临时构建/测试产物 | 免打断确认，但**跑满全部 6 道硬熔断并进回收站** | `20` 条目 / `20 MB`（超限自动拒删转 `plan`） | **严格禁止** |
+
+### 6 道内置硬熔断（任一条触发即中止退出，0 文件被删）
+
+1. **禁空路径与危险根黑名单**：空路径、`.`、`..`、盘符根（`C:\`、`D:\`、`/`）、UNC 网络根、系统目录及用户主目录一律拒绝；且禁止将其设为 `--root`。
+2. **强制 `--root` 工作区围栏**：解析父目录真实路径（`realpath`）后必须严格位于 `--root` 内部，且禁止删除 `--root` 本身。
+3. **禁用通配符参数**：参数字面含 `*` 或 `?` 直接拦截，杜绝 Shell 误展开。
+4. **符号链接 / 目录联接穿透拦截**：`lstat` 递归检测目标及子项，发现任何符号链接或目录联接立即拦截报错。
+5. **高危资产保护黑名单**：`.git` 绝对拒删；默认保护 `.env`/`.env.*`（放行 `.env.example` 等模板）、私钥/凭据文件及项目根可选 `.safe-delete-protect` 清单（模板见 [`skills/safe-delete/.safe-delete-protect.example`](./skills/safe-delete/.safe-delete-protect.example)）。
+6. **数量与体积早停熔断 + 强制回收站**：扫描超限立即早停；执行阶段强制调用操作系统回收站接口，无回收站能力直接报错中止，**绝不降级永久删除**。
+
+### 命令行示例
+
+以下 `<SKILL_DIR>` 代表本机安装后的 `safe-delete` 目录（例如 `%USERPROFILE%\.agents\skills\safe-delete` 或 `~/.agents/skills/safe-delete`）：
+
+```bash
+# 1. 两阶段确认删除（plan -> 人工确认 -> apply）
+node "<SKILL_DIR>/scripts/safe-delete.mjs" plan --root "<项目根目录>" -- "tmp/old.txt" "drafts/unused-dir"
+node "<SKILL_DIR>/scripts/safe-delete.mjs" apply --plan "<plan输出路径>" --token "<8位令牌>"
+
+# 2. 少量 AI 临时文件快捷移入回收站（trash）
+node "<SKILL_DIR>/scripts/safe-delete.mjs" trash --root "<项目根目录>" -- "scratch/probe.mjs"
+```
+
+### 平台支持与测试验证
+
+| 平台 | 回收站实现 | 状态 |
+| --- | --- | --- |
+| Windows | `.NET Microsoft.VisualBasic.FileIO.FileSystem`（`SendToRecycleBin`，Base64 命令 + UTF-8 JSON 防中文乱码与注入） | 已完整实测（含 GitHub Actions CI） |
+| macOS | `osascript` 调用 Finder 移入废纸篓 | 已内置实现（欢迎实机反馈） |
+| Linux | `gio trash`（依赖 GLib `gio`，缺失时报错中止不永久删） | 已内置实现 |
+
+运行全套自动化校验（技能元数据与契约校验 + `safe-delete` 全部熔断与真实回收站回归测试，无需安装任何 npm 依赖）：
+
+```bash
+npm test
+```
+
+---
+
+## 其他核心技能执行流程图
+
+### 1. `interaction-audit`：通用双轨只读交互巡检
+
+![interaction-audit 通用双轨只读交互巡检流程图](./assets/interaction-audit-flow.png)
+
+### 2. `project-cleanup`：两拍全项目清理
+
+```mermaid
+flowchart LR
+    A["第一拍：全盘只读扫描<br/>无用文件 · 死代码 · 失真注释 · 过时文档"] --> B["输出分级清单<br/>区分确定无用 vs 疑似动态引用"]
+    B --> C{"人工确认删改范围"}
+    C -- "调整" --> B
+    C -- "确认" --> D["第二拍：分批执行<br/>删文件强制走 safe-delete plan/apply<br/>代码只改必要行不污染 diff"]
+    D --> E["实跑 Lint / 构建 / 测试<br/>0 失败 0 静默 SKIP 后汇报"]
+```
+
+### 3. `api-integration`：上游对接与调研
+
+```mermaid
+flowchart LR
+    A["全量列文件树并通扫标题/接口表<br/>禁靠猜名检索冒充全量"] --> B["遇扩展/替代措辞必回溯旧文<br/>锁定最新生效口径"]
+    B --> C["输出四类差异对照表<br/>双方都有 · 上游有我未接<br/>我方有上游无 · 双方都无"]
+    C --> D["对接包更新重盘 + 定期瘦身《对接说明》<br/>只留实测事实与脱敏样例"]
+```
+
+### 4. `local-git-backup` 与 `session-handoff`：只读归档与交接
+
+```mermaid
+flowchart TD
+    subgraph B["local-git-backup（纯本地冷备份）"]
+        B1["核对分支/HEAD 与工作区洁净度<br/>未提交则阻塞二选一"] --> B2["git bundle create --all<br/>立即 git bundle verify"]
+        B2 --> B3["盘点 .gitignore 三类文件<br/>不可再生素材 · 可重建缓存 · 需加密凭据"]
+    end
+    subgraph H["session-handoff（会话交接开场白）"]
+        H1["实测各仓库 git status 与 HEAD<br/>严禁凭记忆拼凑"] --> H2["精选 2 至 5 份必读文档顺序"]
+        H2 --> H3["输出标准五段可粘贴开场白<br/>零改动 · 凭据绝对脱敏"]
+    end
+```
+
+---
+
+## 仓库目录组织
+
+```mermaid
+flowchart TD
+    R["ai-coding-skills/"]
+    R --> S["skills/（跨 Agent 可安装技能目录）"]
+    R --> A["assets/（safe-delete-flow.png · interaction-audit-flow.png）"]
+    R --> T["scripts/validate-skills.test.mjs（元数据与契约校验）"]
+    R --> G[".github/workflows/test.yml + ISSUE_TEMPLATE/"]
+    R --> M["package.json · README.md · README.en.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE"]
+
+    S --> S1["safe-delete/（SKILL.md · scripts/safe-delete.mjs · safe-delete.test.mjs · .safe-delete-protect.example）"]
+    S --> S2["local-git-backup/（SKILL.md）"]
+    S --> S3["interaction-audit/（SKILL.md）"]
+    S --> S4["project-cleanup/（SKILL.md）"]
+    S --> S5["api-integration/（SKILL.md）"]
+    S --> S6["session-handoff/（SKILL.md）"]
+```
+
+## 配套项目
+
+- **[ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit)**：四层模块化 AI 辅助开发起手套件（精简常驻全局规约 `AGENTS.md`、轻量化两拍启动开场白模板、精简架构决策母版、GUI 界面规范模板与按形态查阅的工程避坑清单）。
+
+## License
+
+[MIT](./LICENSE) © 2026 mmingji

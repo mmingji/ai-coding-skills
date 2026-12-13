@@ -1,0 +1,32 @@
+{
+  "name": "ai-coding-skills",
+  "version": "1.0.0",
+  "description": "Cross-agent on-demand skills collection pairing with ai-coding-starter-kit: safe-delete (zero-dependency Node.js recycle-bin guard), local-git-backup, dual-track interaction-audit, project-cleanup, api-integration, and session-handoff.",
+  "type": "module",
+  "license": "MIT",
+  "author": "mmingji",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mmingji/ai-coding-skills.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test scripts/validate-skills.test.mjs skills/safe-delete/scripts/safe-delete.test.mjs",
+    "test:skills": "node --test scripts/validate-skills.test.mjs",
+    "test:safe-delete": "node --test skills/safe-delete/scripts/safe-delete.test.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "agent-skills",
+    "safe-delete",
+    "recycle-bin",
+    "guardrails",
+    "workflow",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "cursor"
+  ]
+}
