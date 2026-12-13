@@ -54,15 +54,24 @@ git clone https://github.com/mmingji/ai-coding-skills.git
 cd ai-coding-skills
 ```
 
+### Option 1: AI-Guided Installation & Localization (Recommended — Especially Standalone)
+
+Paste [`SETUP-PROMPT.md`](./SETUP-PROMPT.md) into your AI coding agent (replacing `<你的 ai-coding-skills 目录>`). The agent will probe your OS/shell, Node.js version, recycle-bin availability, and global rules file, install selected skills cleanly (without nested folders), localize **only your installed local copies** (filling the real absolute path of `safe-delete.mjs` and pruning unrelated shell notes without touching this repo), verify `safe-delete.test.mjs`, and — if you are **not** using `ai-coding-starter-kit` — optionally append a minimal 2-to-3-line trigger hook to your existing global rules file after confirmation.
+
+### Option 2: Manual CLI Copy
+
 Copy all or selected directories from `skills/` into your agent's global skills folder (`~/.agents/skills/` or `%USERPROFILE%\.agents\skills\`) or a single project's `.agents/skills/`:
 
-**Windows (PowerShell):**
+**Windows (PowerShell — idempotent, safe on repeated upgrades without creating nested subfolders):**
 
 ```powershell
+$src = (Resolve-Path ".\skills").Path
 $dest = "$env:USERPROFILE\.agents\skills"
-New-Item -ItemType Directory -Path $dest -Force | Out-Null
-Get-ChildItem ".\skills" -Directory | ForEach-Object {
-  Copy-Item $_.FullName -Destination (Join-Path $dest $_.Name) -Recurse -Force
+Get-ChildItem -LiteralPath $src -File -Recurse | ForEach-Object {
+  $rel = $_.FullName.Substring($src.Length + 1)
+  $targetFile = Join-Path $dest $rel
+  New-Item -ItemType Directory -Path (Split-Path $targetFile -Parent) -Force | Out-Null
+  Copy-Item -LiteralPath $_.FullName -Destination $targetFile -Force
 }
 ```
 
@@ -158,7 +167,7 @@ flowchart TD
     R --> A["assets/ (safe-delete-flow.png · interaction-audit-flow.png)"]
     R --> T["scripts/validate-skills.test.mjs"]
     R --> G[".github/workflows/test.yml + ISSUE_TEMPLATE/"]
-    R --> M["package.json · README.md · README.en.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE"]
+    R --> M["SETUP-PROMPT.md · package.json · README.md · README.en.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE"]
 
     S --> S1["safe-delete/ (SKILL.md, scripts/safe-delete.mjs, safe-delete.test.mjs, .safe-delete-protect.example)"]
     S --> S2["local-git-backup/ (SKILL.md)"]

@@ -55,30 +55,43 @@ git clone https://github.com/mmingji/ai-coding-skills.git
 cd ai-coding-skills
 ```
 
-### 2. 复制到全局（推荐）或单项目技能目录
+### 2. 安装到本地技能目录（两种方式任选）
+
+#### 方式一：AI 自动引导安装与本机本地化（推荐，尤其适合单独使用本仓库）
+
+直接复制 [`SETUP-PROMPT.md`](./SETUP-PROMPT.md) 中的提示词发送给你的 AI 编程工具（替换 `<你的 ai-coding-skills 目录>`）。AI 会自动完成：
+- 只读探测本机 OS/Shell、`node -v`、回收站前置环境与现有全局规则文件；
+- 干净安装你勾选的技能（零嵌套），并**只在本机安装副本中**将 `safe-delete/SKILL.md` 的 `<SKILL_DIR>` 替换为真实绝对路径、精简无关系统的终端提示（不改本仓库源码）；
+- 实跑本机 `safe-delete.test.mjs` 验证回收站真正可用；
+- **若你未搭配 `ai-coding-starter-kit`**：经你确认后，在你现有全局规则文件（如 `~/.gemini/AGENTS.md` 或 `~/.claude/CLAUDE.md`）末尾增量追加 2 至 3 行轻量常驻钩子（不覆盖原规则）。
+
+#### 方式二：手动命令行复制
 
 将 `skills/` 下的全部或所需子目录复制到对应 Agent 的技能发现目录即可自动生效：
-- **全局生效**：`~/.agents/skills/`（Windows 为 `%USERPROFILE%\.agents\skills\`）
+- **全局生效（推荐）**：`~/.agents/skills/`（Windows 为 `%USERPROFILE%\.agents\skills\`）
 - **单项目生效**：`<你的项目根目录>/.agents/skills/`
 
-**Windows (PowerShell) 一键安装全部 6 项到全局：**
+**Windows (PowerShell) 一键安装 / 安全升级全部 6 项到全局**（逐文件按相对路径写入，重复运行升级也不会产生 `safe-delete\safe-delete\` 二级嵌套）：
 
 ```powershell
+$src = (Resolve-Path ".\skills").Path
 $dest = "$env:USERPROFILE\.agents\skills"
-New-Item -ItemType Directory -Path $dest -Force | Out-Null
-Get-ChildItem ".\skills" -Directory | ForEach-Object {
-  Copy-Item $_.FullName -Destination (Join-Path $dest $_.Name) -Recurse -Force
+Get-ChildItem -LiteralPath $src -File -Recurse | ForEach-Object {
+  $rel = $_.FullName.Substring($src.Length + 1)
+  $targetFile = Join-Path $dest $rel
+  New-Item -ItemType Directory -Path (Split-Path $targetFile -Parent) -Force | Out-Null
+  Copy-Item -LiteralPath $_.FullName -Destination $targetFile -Force
 }
 ```
 
-**macOS / Linux 一键安装全部 6 项到全局：**
+**macOS / Linux 一键安装 / 升级全部 6 项到全局：**
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
 cp -R ./skills/* "$HOME/.agents/skills/"
 ```
 
-> 若只需按需安装某一项（例如仅安装 `safe-delete`），只复制对应的单个子目录即可（如 `skills/safe-delete/` → `~/.agents/skills/safe-delete/`）。
+> 若只需按需安装某一项（例如仅安装 `safe-delete`），只复制对应的单个子目录内容即可（如 `skills/safe-delete/` → `~/.agents/skills/safe-delete/`）；Windows 更新已有技能目录时同样建议按文件覆盖，避免 PowerShell `Copy-Item -Recurse` 产生嵌套子目录。
 
 ### 3. 强烈建议：在全局 `AGENTS.md` 中保留两条轻量触发钩子
 
@@ -192,7 +205,7 @@ flowchart TD
     R --> A["assets/（safe-delete-flow.png · interaction-audit-flow.png）"]
     R --> T["scripts/validate-skills.test.mjs（元数据与契约校验）"]
     R --> G[".github/workflows/test.yml + ISSUE_TEMPLATE/"]
-    R --> M["package.json · README.md · README.en.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE"]
+    R --> M["SETUP-PROMPT.md · package.json · README.md · README.en.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE"]
 
     S --> S1["safe-delete/（SKILL.md · scripts/safe-delete.mjs · safe-delete.test.mjs · .safe-delete-protect.example）"]
     S --> S2["local-git-backup/（SKILL.md）"]

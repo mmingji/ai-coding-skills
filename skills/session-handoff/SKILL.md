@@ -21,9 +21,9 @@ description: 当用户要求「整理新会话开场白」「准备换新会话�
 
 ## 二、前置：只读核实真实基线（严禁凭记忆编造）
 
-生成交接稿前，必须对本轮涉及的**每一个**本地仓库或目录执行只读核查（Windows PowerShell 5.1 下禁用 `&&`/`||`，使用 `;` 分隔命令）：
+生成交接稿前，必须对本轮涉及的**每一个**本地仓库或目录执行只读核查（以下命令用 `;` 分隔以同时兼容 bash / zsh / PowerShell 5.1+）：
 
-```powershell
+```bash
 git -C "<仓库绝对路径>" status --short --branch; git -C "<仓库绝对路径>" rev-parse --short HEAD
 ```
 

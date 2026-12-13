@@ -2,6 +2,14 @@
 
 本文件记录 `ai-coding-skills` 的主要版本演进。
 
+## [1.1.0] - 2026-12-13
+
+### 新增与改进
+- 新增 [`SETUP-PROMPT.md`](./SETUP-PROMPT.md)：面向独立下载本仓库（未搭配 `ai-coding-starter-kit`）用户的纯 AI 安装与本机本地化引导提示词，覆盖环境探测、零嵌套安装、仅本地化本机副本（实填 `safe-delete.mjs` 绝对路径与按系统精简 Shell 提醒）、增量追加 2 至 3 行全局常驻钩子与实跑 `safe-delete.test.mjs` 验证。
+- 修复 `README.md` / `README.en.md` 中 Windows PowerShell 安装命令在重复升级时因 `Copy-Item -Recurse` 特性产生二级嵌套目录（如 `safe-delete\safe-delete\`）的隐患，改为幂等的按相对路径逐文件写入。
+- 优化 `skills/local-git-backup/SKILL.md` 与 `skills/session-handoff/SKILL.md` 的跨平台终端表述，使开源母版保持操作系统中性。
+- 扩展 `scripts/validate-skills.test.mjs`，将 `SETUP-PROMPT.md` 纳入 UTF-8 无 BOM 与内容契约自动校验。
+
 ## [1.0.0] - 2026-12-13
 
 ### 新增与整合

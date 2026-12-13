@@ -1,6 +1,6 @@
 {
   "name": "ai-coding-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cross-agent on-demand skills collection pairing with ai-coding-starter-kit: safe-delete (zero-dependency Node.js recycle-bin guard), local-git-backup, dual-track interaction-audit, project-cleanup, api-integration, and session-handoff.",
   "type": "module",
   "license": "MIT",

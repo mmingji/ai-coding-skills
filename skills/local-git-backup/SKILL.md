@@ -27,8 +27,8 @@ description: 当用户要求本地备份、打包或归档 Git 项目时触发�
 2. **跳过（可重建）目录与缓存**（`node_modules/`、`.venv/`、`venv/`、`__pycache__/`、`dist/`、`build/`、`.next/`、`.nuxt/`、`out/`、`target/`、`coverage/`、`.cache/`、`.turbo/`、`tmp/`、IDE 缓存及脚本派生目录）：写明原因与重建命令（如 `npm install`）。
 3. **敏感文件与商业凭证**（`.env`、`.env.*` 除 `.env.example`、`*.pem`/`*.key`/`*.p12`/`*.pfx`/`*.crt`/`*secret*`/`*token*`/`*credential*`、本地密钥配置与商业授权目录）：**严禁读取打印明文，严禁明文混入普通备份目录**，提醒单独 AES-256 加密归档（含加密文件名）或存入密码管理器。
 
-## 四、执行约束（含 Windows PowerShell 5.1）
+## 四、执行约束与终端兼容
 
 - **纯本地原则**：绝不执行 `git push` 或改写历史操作（`reset --hard`、`clean -fd`、`rebase`）。
-- **语法兼容**：PowerShell 5.1 含空格或中文路径加双引号；禁 `&&`/`||`，用 `;` 并检查 `$LASTEXITCODE`。
+- **语法兼容**：含空格或中文路径均加双引号；遵循当前终端语法（Windows PowerShell 5.1 下禁用 `&&`/`||`，改用 `;` 并检查 `$LASTEXITCODE`）。
 - **如实汇报**：明确区分已校验 `.bundle`、未拷贝仅盘点素材与敏感文件加密提醒，不虚构未扫描数据。

@@ -102,12 +102,15 @@ test("interaction-audit 保持双轨只读核心契约", () => {
   assert.ok(content.includes("轨道 B"), "interaction-audit 必须包含轨道 B");
 });
 
-test("根目录双语文档存在、无 BOM 且不含占位链接", () => {
-  for (const docName of ["README.md", "README.en.md", "CHANGELOG.md", "CONTRIBUTING.md"]) {
+test("根目录双语文档与引导提示词存在、无 BOM 且不含占位链接", () => {
+  for (const docName of ["README.md", "README.en.md", "SETUP-PROMPT.md", "CHANGELOG.md", "CONTRIBUTING.md"]) {
     const docPath = path.join(REPO_ROOT, docName);
     assert.equal(fs.existsSync(docPath), true, `缺少根目录文档：${docName}`);
     assert.equal(hasUtf8Bom(docPath), false, `${docName} 不应含 UTF-8 BOM`);
     const content = fs.readFileSync(docPath, "utf8");
     assert.equal(content.includes("<your-skills-repo>"), false, `${docName} 不应残留占位符`);
   }
+  const setupPrompt = fs.readFileSync(path.join(REPO_ROOT, "SETUP-PROMPT.md"), "utf8");
+  assert.ok(setupPrompt.includes("safe-delete"), "SETUP-PROMPT.md 必须涵盖 safe-delete 实填与验证指引");
+  assert.ok(setupPrompt.includes("session-handoff"), "SETUP-PROMPT.md 必须涵盖 session-handoff 可选常驻钩子指引");
 });
