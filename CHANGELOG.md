@@ -2,6 +2,12 @@
 
 本文件记录 `ai-coding-skills` 的主要版本演进。
 
+## [1.1.1] - 2026-12-13
+
+### 新增与改进
+- **补齐 DSH（DeepSeek Harness）兼容说明与元数据**：在双语 README 徽章/正文、`SETUP-PROMPT.md`、`package.json`（`keywords`）及 GitHub 仓库简介与 Topics 中完整补齐 DSH（`~/.dsh/AGENTS.md`、`~/.agents/skills/` 与 `~/.dsh/skills/`）。
+- **统一全仓库流程图与架构图视觉风格**：新增 4 张与主流程图同风格的 2560px 高清图（`project-cleanup-flow.png`、`api-integration-flow.png`、`backup-handoff-flow.png`、`repo-layout.png`）替换全部默认 Mermaid 框图；同步修正 `safe-delete-flow.png` 标题（去除旧仓名 `agent-safe-delete`），并将全部 6 张图表纳入 `validate-skills.test.mjs` 自动化资产校验。
+
 ## [1.1.0] - 2026-12-13
 
 ### 新增与改进

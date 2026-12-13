@@ -17,8 +17,8 @@
 2. **前置运行环境**：
    - 核对 `node -v`（`safe-delete` 需要 Node.js `>= 18`）与 `git --version`；
    - 若为 Linux，检查 `gio` 命令是否可用（`safe-delete` 依赖 `gio trash` 移入回收站）；
-3. **目标技能目录现状**：检查全局技能目录（默认 `~/.agents/skills/`，Windows 为 `%USERPROFILE%\.agents\skills\`）是否已有旧版同名技能或异常嵌套副本；
-4. **现有全局规约文件探测**：检查本机是否已有全局规则文件（如 `~/.gemini/AGENTS.md`、`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 等），并粗看里面是否已包含 `safe-delete` 或 `session-handoff` 的常驻触发约定（判断是否搭配了 `ai-coding-starter-kit`）。
+3. **目标技能目录现状**：检查全局技能目录（默认 `~/.agents/skills/`，Windows 为 `%USERPROFILE%\.agents\skills\`；DSH 亦检查 `~/.dsh/skills/`）是否已有旧版同名技能或异常嵌套副本；
+4. **现有全局规约文件探测**：检查本机是否已有全局规则文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 等），并粗看里面是否已包含 `safe-delete` 或 `session-handoff` 的常驻触发约定（判断是否搭配了 `ai-coding-starter-kit`）。
 
 ### 第二步：一次性极简确认（完成后停下等我答复）
 

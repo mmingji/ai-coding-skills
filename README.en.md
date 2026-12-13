@@ -10,14 +10,14 @@
   <img src="https://img.shields.io/badge/Skills-6%20Modular-blue.svg" alt="6 Modular Skills">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18%20(safe--delete)-brightgreen.svg" alt="Node.js >= 18">
   <img src="https://img.shields.io/badge/Dependencies-0-success.svg" alt="Zero Dependencies">
-  <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
+  <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20DSH%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
 </p>
 
 A **cross-agent collection of on-demand Agent Skills**, maintained as **Layer 2 (Progressive Disclosure)** alongside [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit).
 
 It bundles a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), local `git bundle` archiving (`local-git-backup`), a project-agnostic dual-track UX & logic audit (`interaction-audit`), two-phase repo cleanup (`project-cleanup`), upstream API integration auditing (`api-integration`), and standardized five-section session handoffs (`session-handoff`).
 
-Compatible with **Antigravity, Claude Code, Codex, Cursor**, and any tool discovering `skills/<skill-name>/SKILL.md`.
+Compatible with **Antigravity, DSH (DeepSeek Harness), Claude Code, Codex, Cursor**, and any tool discovering `skills/<skill-name>/SKILL.md`.
 
 > **Language Note:** Individual `SKILL.md` playbooks are authored in **Simplified Chinese** for Chinese-speaking AI workflows, while `safe-delete.mjs` outputs machine-readable JSON on `stdout` and concise `[OK]`/`[ERR]`/`[INFO]` diagnostics on `stderr`.
 
@@ -60,7 +60,7 @@ Paste [`SETUP-PROMPT.md`](./SETUP-PROMPT.md) into your AI coding agent (replacin
 
 ### Option 2: Manual CLI Copy
 
-Copy all or selected directories from `skills/` into your agent's global skills folder (`~/.agents/skills/` or `%USERPROFILE%\.agents\skills\`) or a single project's `.agents/skills/`:
+Copy all or selected directories from `skills/` into your agent's global skills folder (`~/.agents/skills/` or `%USERPROFILE%\.agents\skills\`, natively discovered by Antigravity, DSH, etc.; DSH also supports `~/.dsh/skills/`) or a single project's `.agents/skills/` (or `.dsh/skills/`):
 
 **Windows (PowerShell — idempotent, safe on repeated upgrades without creating nested subfolders):**
 
@@ -124,58 +124,21 @@ npm test
 
 ### 2. `project-cleanup` — Two-Phase Cleanup
 
-```mermaid
-flowchart LR
-    A["Phase 1: Read-Only Scan<br/>Unused Files · Dead Code · Stale Comments · Drifted Docs"] --> B["Tiered Inventory<br/>Confirmed Unused vs Possible Dynamic Refs"]
-    B --> C{"Human Approval"}
-    C -- "Refine" --> B
-    C -- "Approved" --> D["Phase 2: Scoped Execution<br/>Deletes via safe-delete plan/apply<br/>Minimal Diffs Only"]
-    D --> E["Run Lint / Build / Tests<br/>0 Failures, 0 Silent Skips"]
-```
+![project-cleanup Two-Phase Cleanup Flow](./assets/project-cleanup-flow.png)
 
 ### 3. `api-integration` — Upstream API Audit & Doc Hygiene
 
-```mermaid
-flowchart LR
-    A["Exhaustive Doc Inventory<br/>Scan Every Heading & Endpoint Table"] --> B["Trace Revision Chains<br/>Cross-Check Prior Specs"]
-    B --> C["4-Way Gap Matrix<br/>Both · Upstream Only<br/>Ours Only · Neither"]
-    C --> D["Re-Audit on Spec Updates<br/>Prune Integration Doc & Redact Secrets"]
-```
+![api-integration Upstream API Audit Flow](./assets/api-integration-flow.png)
 
 ### 4. `local-git-backup` & `session-handoff` — Read-Only Archiving & Handoff
 
-```mermaid
-flowchart TD
-    subgraph B["local-git-backup (Local Cold Archive)"]
-        B1["Check Branch/HEAD & Dirty Tree<br/>Pause if Uncommitted Changes Exist"] --> B2["git bundle create --all<br/>Verify via git bundle verify"]
-        B2 --> B3["Audit .gitignore in 3 Buckets<br/>Irreproducible · Rebuildable · Encrypt Secrets"]
-    end
-    subgraph H["session-handoff (Fresh Session Prompt)"]
-        H1["Run Live git status & HEAD<br/>Never Guess Repo State"] --> H2["Rank 2 to 5 Must-Read Files"]
-        H2 --> H3["Emit Copy-Pasteable 5-Section Prompt<br/>Read-Only & Secret-Free"]
-    end
-```
+![local-git-backup & session-handoff Flow](./assets/backup-handoff-flow.png)
 
 ---
 
 ## Repository Layout
 
-```mermaid
-flowchart TD
-    R["ai-coding-skills/"]
-    R --> S["skills/"]
-    R --> A["assets/ (safe-delete-flow.png · interaction-audit-flow.png)"]
-    R --> T["scripts/validate-skills.test.mjs"]
-    R --> G[".github/workflows/test.yml + ISSUE_TEMPLATE/"]
-    R --> M["SETUP-PROMPT.md · package.json · README.md · README.en.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE"]
-
-    S --> S1["safe-delete/ (SKILL.md, scripts/safe-delete.mjs, safe-delete.test.mjs, .safe-delete-protect.example)"]
-    S --> S2["local-git-backup/ (SKILL.md)"]
-    S --> S3["interaction-audit/ (SKILL.md)"]
-    S --> S4["project-cleanup/ (SKILL.md)"]
-    S --> S5["api-integration/ (SKILL.md)"]
-    S --> S6["session-handoff/ (SKILL.md)"]
-```
+![ai-coding-skills Repository Layout](./assets/repo-layout.png)
 
 ## Companion Repository
 

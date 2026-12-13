@@ -79,13 +79,17 @@ test("全部技能的 SKILL.md 编码无 BOM 且 Frontmatter 元数据合规", (
   }
 });
 
-test("safe-delete 技能脚本、测试与保护示例文件完整", () => {
+test("safe-delete 技能脚本、测试与全部视觉流程图资产完整", () => {
   const required = [
     path.join(SKILLS_DIR, "safe-delete", "scripts", "safe-delete.mjs"),
     path.join(SKILLS_DIR, "safe-delete", "scripts", "safe-delete.test.mjs"),
     path.join(SKILLS_DIR, "safe-delete", ".safe-delete-protect.example"),
     path.join(REPO_ROOT, "assets", "safe-delete-flow.png"),
     path.join(REPO_ROOT, "assets", "interaction-audit-flow.png"),
+    path.join(REPO_ROOT, "assets", "project-cleanup-flow.png"),
+    path.join(REPO_ROOT, "assets", "api-integration-flow.png"),
+    path.join(REPO_ROOT, "assets", "backup-handoff-flow.png"),
+    path.join(REPO_ROOT, "assets", "repo-layout.png"),
   ];
   for (const filePath of required) {
     assert.equal(fs.existsSync(filePath), true, `缺少必需文件：${path.relative(REPO_ROOT, filePath)}`);

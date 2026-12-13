@@ -10,14 +10,14 @@
   <img src="https://img.shields.io/badge/Skills-6%20Modular-blue.svg" alt="6 Modular Skills">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18%20(safe--delete)-brightgreen.svg" alt="Node.js >= 18">
   <img src="https://img.shields.io/badge/Dependencies-0-success.svg" alt="Zero Dependencies">
-  <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
+  <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20DSH%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
 </p>
 
 一套**跨 AI 编程 Agent 通用的按需技能合集（Agent Skills）**，作为 [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit) 四层架构中的**第二层（按需加载层）**独立维护。
 
 涵盖安全删除守护脚本（工作区围栏 + 6 道硬熔断 + 校验令牌 + 系统回收站）、纯本地 Git 归档备份、脱离项目绑定的通用双轨交互巡检、两拍全项目清理、上游接口对接调研与标准五段式会话交接开场白。
 
-兼容 **Antigravity、Claude Code、Codex、Cursor** 等所有支持标准 `skills/<skill-name>/SKILL.md` 规范的开发工具。
+兼容 **Antigravity、DSH（DeepSeek Harness）、Claude Code、Codex、Cursor** 等所有支持标准 `skills/<skill-name>/SKILL.md` 规范的开发工具。
 
 ---
 
@@ -63,13 +63,13 @@ cd ai-coding-skills
 - 只读探测本机 OS/Shell、`node -v`、回收站前置环境与现有全局规则文件；
 - 干净安装你勾选的技能（零嵌套），并**只在本机安装副本中**将 `safe-delete/SKILL.md` 的 `<SKILL_DIR>` 替换为真实绝对路径、精简无关系统的终端提示（不改本仓库源码）；
 - 实跑本机 `safe-delete.test.mjs` 验证回收站真正可用；
-- **若你未搭配 `ai-coding-starter-kit`**：经你确认后，在你现有全局规则文件（如 `~/.gemini/AGENTS.md` 或 `~/.claude/CLAUDE.md`）末尾增量追加 2 至 3 行轻量常驻钩子（不覆盖原规则）。
+- **若你未搭配 `ai-coding-starter-kit`**：经你确认后，在你现有全局规则文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）末尾增量追加 2 至 3 行轻量常驻钩子（不覆盖原规则）。
 
 #### 方式二：手动命令行复制
 
 将 `skills/` 下的全部或所需子目录复制到对应 Agent 的技能发现目录即可自动生效：
-- **全局生效（推荐）**：`~/.agents/skills/`（Windows 为 `%USERPROFILE%\.agents\skills\`）
-- **单项目生效**：`<你的项目根目录>/.agents/skills/`
+- **全局生效（推荐）**：`~/.agents/skills/`（Windows 为 `%USERPROFILE%\.agents\skills\`，Antigravity、DSH 等主流工具均直接自动发现；DSH 亦支持 `~/.dsh/skills/`）
+- **单项目生效**：`<你的项目根目录>/.agents/skills/`（DSH 亦支持 `<项目根目录>/.dsh/skills/`）
 
 **Windows (PowerShell) 一键安装 / 安全升级全部 6 项到全局**（逐文件按相对路径写入，重复运行升级也不会产生 `safe-delete\safe-delete\` 二级嵌套）：
 
@@ -95,7 +95,7 @@ cp -R ./skills/* "$HOME/.agents/skills/"
 
 ### 3. 强烈建议：在全局 `AGENTS.md` 中保留两条轻量触发钩子
 
-因为 Skills 采用渐进式按需加载，用户主动说出关键词（如“全盘交互巡检”“全项目扫一遍”）时 AI 会自动翻阅对应 `SKILL.md`；但以下两类场景属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md` 或 `~/.claude/CLAUDE.md`）中保留简短常驻钩子：
+因为 Skills 采用渐进式按需加载，用户主动说出关键词（如“全盘交互巡检”“全项目扫一遍”）时 AI 会自动翻阅对应 `SKILL.md`；但以下两类场景属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）中保留简短常驻钩子：
 
 1. **强制拉起 `safe-delete`**：明确所有文件与目录删除均须经全局 `safe-delete` 技能走回收站与熔断执行（禁裸用 `Remove-Item`/`rm`/`del`/`rd`）；
 2. **主动提醒切换新会话（可选）**：若希望 AI 在阶段收口、上下文压缩或反复返工时主动询问是否生成交接稿，可在全局规约保留一行极简触发句指向 `session-handoff`。
@@ -162,58 +162,21 @@ npm test
 
 ### 2. `project-cleanup`：两拍全项目清理
 
-```mermaid
-flowchart LR
-    A["第一拍：全盘只读扫描<br/>无用文件 · 死代码 · 失真注释 · 过时文档"] --> B["输出分级清单<br/>区分确定无用 vs 疑似动态引用"]
-    B --> C{"人工确认删改范围"}
-    C -- "调整" --> B
-    C -- "确认" --> D["第二拍：分批执行<br/>删文件强制走 safe-delete plan/apply<br/>代码只改必要行不污染 diff"]
-    D --> E["实跑 Lint / 构建 / 测试<br/>0 失败 0 静默 SKIP 后汇报"]
-```
+![project-cleanup 两拍全项目清理流程图](./assets/project-cleanup-flow.png)
 
 ### 3. `api-integration`：上游对接与调研
 
-```mermaid
-flowchart LR
-    A["全量列文件树并通扫标题/接口表<br/>禁靠猜名检索冒充全量"] --> B["遇扩展/替代措辞必回溯旧文<br/>锁定最新生效口径"]
-    B --> C["输出四类差异对照表<br/>双方都有 · 上游有我未接<br/>我方有上游无 · 双方都无"]
-    C --> D["对接包更新重盘 + 定期瘦身《对接说明》<br/>只留实测事实与脱敏样例"]
-```
+![api-integration 上游对接与调研流程图](./assets/api-integration-flow.png)
 
 ### 4. `local-git-backup` 与 `session-handoff`：只读归档与交接
 
-```mermaid
-flowchart TD
-    subgraph B["local-git-backup（纯本地冷备份）"]
-        B1["核对分支/HEAD 与工作区洁净度<br/>未提交则阻塞二选一"] --> B2["git bundle create --all<br/>立即 git bundle verify"]
-        B2 --> B3["盘点 .gitignore 三类文件<br/>不可再生素材 · 可重建缓存 · 需加密凭据"]
-    end
-    subgraph H["session-handoff（会话交接开场白）"]
-        H1["实测各仓库 git status 与 HEAD<br/>严禁凭记忆拼凑"] --> H2["精选 2 至 5 份必读文档顺序"]
-        H2 --> H3["输出标准五段可粘贴开场白<br/>零改动 · 凭据绝对脱敏"]
-    end
-```
+![local-git-backup 与 session-handoff 只读归档与交接流程图](./assets/backup-handoff-flow.png)
 
 ---
 
 ## 仓库目录组织
 
-```mermaid
-flowchart TD
-    R["ai-coding-skills/"]
-    R --> S["skills/（跨 Agent 可安装技能目录）"]
-    R --> A["assets/（safe-delete-flow.png · interaction-audit-flow.png）"]
-    R --> T["scripts/validate-skills.test.mjs（元数据与契约校验）"]
-    R --> G[".github/workflows/test.yml + ISSUE_TEMPLATE/"]
-    R --> M["SETUP-PROMPT.md · package.json · README.md · README.en.md · CHANGELOG.md · CONTRIBUTING.md · LICENSE"]
-
-    S --> S1["safe-delete/（SKILL.md · scripts/safe-delete.mjs · safe-delete.test.mjs · .safe-delete-protect.example）"]
-    S --> S2["local-git-backup/（SKILL.md）"]
-    S --> S3["interaction-audit/（SKILL.md）"]
-    S --> S4["project-cleanup/（SKILL.md）"]
-    S --> S5["api-integration/（SKILL.md）"]
-    S --> S6["session-handoff/（SKILL.md）"]
-```
+![ai-coding-skills 仓库目录组织与技能结构图](./assets/repo-layout.png)
 
 ## 配套项目
 
