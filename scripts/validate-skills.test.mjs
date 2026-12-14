@@ -2,7 +2,7 @@
  * ai-coding-skills 仓库结构与元数据自动校验测试（零外部依赖，基于 node:test）
  *
  * 职责：
- * 1. 确保全部 6 个核心技能目录及 SKILL.md 存在且采用 UTF-8 无 BOM 编码；
+ * 1. 确保全部 7 个核心技能目录及 SKILL.md 存在且采用 UTF-8 无 BOM 编码；
  * 2. 校验每个 SKILL.md 的 YAML Frontmatter 合规，name 与目录名严格一致，description 非空；
  * 3. 校验带脚本技能 safe-delete 的运行脚本与保护样例文件完整；
  * 4. 校验关键契约（如 interaction-audit 双轨只读声明）与文档无未替换占位符。
@@ -25,6 +25,7 @@ const EXPECTED_SKILLS = [
   "project-cleanup",
   "safe-delete",
   "session-handoff",
+  "ui-proposal-visuals",
 ];
 
 /**
@@ -54,7 +55,7 @@ function hasUtf8Bom(filePath) {
   return buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
 }
 
-test("skills/ 目录完整包含全部 6 个约定技能", () => {
+test("skills/ 目录完整包含全部 7 个约定技能", () => {
   assert.equal(fs.existsSync(SKILLS_DIR), true, "缺少 skills/ 目录");
   const actual = fs
     .readdirSync(SKILLS_DIR, { withFileTypes: true })
@@ -104,6 +105,17 @@ test("interaction-audit 保持双轨只读核心契约", () => {
   assert.ok(content.includes("严格只读"), "interaction-audit 必须声明严格只读红线");
   assert.ok(content.includes("轨道 A"), "interaction-audit 必须包含轨道 A");
   assert.ok(content.includes("轨道 B"), "interaction-audit 必须包含轨道 B");
+});
+
+test("ui-proposal-visuals 保持按体量分级出图与精准渲染核心契约", () => {
+  const content = fs.readFileSync(
+    path.join(SKILLS_DIR, "ui-proposal-visuals", "SKILL.md"),
+    "utf8",
+  );
+  assert.ok(content.includes("L1"), "ui-proposal-visuals 必须包含 L1 局部微调规范");
+  assert.ok(content.includes("L2"), "ui-proposal-visuals 必须包含 L2 页面级改造规范");
+  assert.ok(content.includes("L3"), "ui-proposal-visuals 必须包含 L3 体系级重构规范");
+  assert.ok(content.includes("HTML + CSS + 内联 SVG"), "ui-proposal-visuals 必须明确精准渲染红线");
 });
 
 test("根目录双语文档与引导提示词存在、无 BOM 且不含占位链接", () => {

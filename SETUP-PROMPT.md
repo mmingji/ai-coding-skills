@@ -18,16 +18,17 @@
    - 核对 `node -v`（`safe-delete` 需要 Node.js `>= 18`）与 `git --version`；
    - 若为 Linux，检查 `gio` 命令是否可用（`safe-delete` 依赖 `gio trash` 移入回收站）；
 3. **目标技能目录现状**：检查全局技能目录（默认 `~/.agents/skills/`，Windows 为 `%USERPROFILE%\.agents\skills\`；DSH 亦检查 `~/.dsh/skills/`）是否已有旧版同名技能或异常嵌套副本；
-4. **现有全局规约文件探测**：检查本机是否已有全局规则文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 等），并粗看里面是否已包含 `safe-delete` 或 `session-handoff` 的常驻触发约定（判断是否搭配了 `ai-coding-starter-kit`）。
+4. **现有全局规约文件探测**：检查本机是否已有全局规则文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 等），并粗看里面是否已包含 `safe-delete`、`ui-proposal-visuals` 或 `session-handoff` 的常驻触发约定（判断是否搭配了 `ai-coding-starter-kit`）。
 
 ### 第二步：一次性极简确认（完成后停下等我答复）
 
 基于第一步实测结果，一次性只问我以下 4 项（每项给出推荐默认）：
-1. **安装范围**：安装全部 6 项技能（推荐），还是只勾选其中几项？（注：`project-cleanup` 的第二拍删文件依赖 `safe-delete`）
+1. **安装范围**：安装全部 7 项技能（推荐），还是只勾选其中几项？（注：`project-cleanup` 的第二拍删文件依赖 `safe-delete`）
 2. **安装位置**：安装到全局技能目录（推荐，跨项目生效）还是仅当前某个项目的 `.agents/skills/`？
 3. **可选本地偏好**：若安装 `local-git-backup`，是否希望在本机副本里写入一个常用的本地备份根目录（如 `D:\Backups\git` 或 `~/Backups/git`），还是每次运行时临时指定？
-4. **常驻触发钩子（仅在我未配置 `ai-coding-starter-kit` 且全局规约尚无相关条款时询问）**：因为 Skills 采用按需加载，是否允许你在我现有的全局规则文件末尾**增量追加**下面这 2 至 3 行轻量钩子（绝不覆写我原有条款）？
+4. **常驻触发钩子（仅在我未配置 `ai-coding-starter-kit` 且全局规约尚无相关条款时询问）**：因为 Skills 采用按需加载，是否允许你在我现有的全局规则文件末尾**增量追加**下面这 3 行轻量钩子（绝不覆写我原有条款）？
    - **文件与目录删除红线**：删除既有源码、正式测试、用户文件或来源不明文件前须先列清单获确认；禁止裸用 `Remove-Item`/`rm`/`del`/`rd`，所有删除统一调用全局 `safe-delete` 技能经回收站与熔断执行。
+   - **界面方案按体量带图（推荐）**：涉及界面、配色、图标、组件或布局的优化与改版方案，统一调用全局 `ui-proposal-visuals` 技能按改动体量附可视化对比图或交互原型，不只给纯文字。
    - **会话交接提醒（可选）**：阶段收口、上下文变重/已压缩或单轮反复返工时，收尾后主动询问是否调用全局 `session-handoff` 技能生成新会话开场白。
 
 ### 第三步：干净安装并仅本地化本机副本（绝不改动本仓库源码）
@@ -37,7 +38,7 @@
 2. **仅修改本机安装副本的本地化项**（绝不修改 `<你的 ai-coding-skills 目录>` 仓库源码）：
    - `safe-delete/SKILL.md`：把 `<SKILL_DIR>` 与多平台路径括号说明全部替换为本机真实的 `safe-delete.mjs` 绝对路径，确保后续调用零歧义；
    - `local-git-backup/SKILL.md` 与 `session-handoff/SKILL.md`：按本机真实操作系统与 Shell 精简无关系统的终端语法提醒（若我指定了常用备份目录，一并写入 `local-git-backup/SKILL.md` 本地副本）；
-   - `interaction-audit`、`project-cleanup`、`api-integration` 保持原样即可。
+   - `interaction-audit`、`project-cleanup`、`api-integration`、`ui-proposal-visuals` 保持原样即可。
 
 ### 第四步：增量写入常驻钩子（仅在我确认后执行）
 

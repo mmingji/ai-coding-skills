@@ -7,7 +7,7 @@
 <p align="left">
   <a href="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml"><img src="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/Skills-6%20Modular-blue.svg" alt="6 Modular Skills">
+  <img src="https://img.shields.io/badge/Skills-7%20Modular-blue.svg" alt="7 Modular Skills">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18%20(safe--delete)-brightgreen.svg" alt="Node.js >= 18">
   <img src="https://img.shields.io/badge/Dependencies-0-success.svg" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20DSH%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
@@ -15,7 +15,7 @@
 
 A **cross-agent collection of on-demand Agent Skills**, maintained as **Layer 2 (Progressive Disclosure)** alongside [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit).
 
-It bundles a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), local `git bundle` archiving (`local-git-backup`), a project-agnostic dual-track UX & logic audit (`interaction-audit`), two-phase repo cleanup (`project-cleanup`), upstream API integration auditing (`api-integration`), and standardized five-section session handoffs (`session-handoff`).
+It bundles a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), local `git bundle` archiving (`local-git-backup`), a project-agnostic dual-track UX & logic audit (`interaction-audit`), two-phase repo cleanup (`project-cleanup`), upstream API integration auditing (`api-integration`), standardized five-section session handoffs (`session-handoff`), and scope-tiered visual UI proposal comparisons (`ui-proposal-visuals`).
 
 Compatible with **Antigravity, DSH (DeepSeek Harness), Claude Code, Codex, Cursor**, and any tool discovering `skills/<skill-name>/SKILL.md`.
 
@@ -28,11 +28,11 @@ Compatible with **Antigravity, DSH (DeepSeek Harness), Claude Code, Codex, Curso
 Modern AI coding agents load Skills via **Progressive Disclosure**: only each skill's `name` and one-line `description` stay in the session index, and the full `SKILL.md` instructions are loaded only when relevant. Keeping script-backed tools and deep specialty workflows here ensures:
 
 - Your always-on `AGENTS.md` stays short and sharp without instruction dilution;
-- Cloning one repository installs all 6 reusable skills offline with zero external npm dependencies or Git submodule friction.
+- Cloning one repository installs all 7 reusable skills offline with zero external npm dependencies or Git submodule friction.
 
 ---
 
-## The 6 Included Skills
+## The 7 Included Skills
 
 | Skill | Access Level | Core Capability & Boundaries | When to Trigger | Source |
 | --- | --- | --- | --- | --- |
@@ -42,12 +42,13 @@ Modern AI coding agents load Skills via **Progressive Disclosure**: only each sk
 | `project-cleanup` | Two-phase Read/Write (Confirm Deletes) | **Phase 1 (Read-Only)**: scans unused files (with confidence tiers), dead code, stale/missing comments, encoding/BOM issues, and drifted docs.<br>**Phase 2 (After Approval)**: deletes only via `safe-delete`, minimizes diff noise, and runs full build/lint/test verification | Post-refactor cleanup or milestone hygiene | [`SKILL.md`](./skills/project-cleanup/SKILL.md) |
 | `api-integration` | Read-Only Research + Docs | Exhaustively inventories upstream docs (forbids guesswork keyword searches), tracks revision chains back to earlier specs, maintains a 4-way gap matrix, and prunes integration docs to verified facts with redacted secrets | Third-party API onboarding or upstream spec updates | [`SKILL.md`](./skills/api-integration/SKILL.md) |
 | `session-handoff` | **Strict Read-Only** | Runs live Git checks (`status`, `HEAD`) across involved repos and emits a clean, copy-pasteable 5-section handoff prompt for starting a fresh conversation | Milestone closeout, heavy context, or cross-day resumption | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
+| `ui-proposal-visuals` | **Read-Only + Visual Proposal** | **Scope-tiered visual UI proposals (project-agnostic)**: scales visuals by scope — L1 local micro-tweaks (compact inline card with zoom + 1:1 context), L2 page-level redesigns (side-by-side multi-screen board), L3 full UI overhauls (interactive multi-page prototype) — enforcing crisp HTML/CSS/SVG over blurry image generation and zero code edits before approval | Any UI, palette, icon, layout, or redesign proposal | [`SKILL.md`](./skills/ui-proposal-visuals/SKILL.md) |
 
 ---
 
 ## Quick Installation
 
-`safe-delete` requires **Node.js `>= 18`** (zero third-party dependencies). The other 5 skills are pure Markdown workflows.
+`safe-delete` requires **Node.js `>= 18`** (zero third-party dependencies). The other 6 skills are pure Markdown workflows.
 
 ```bash
 git clone https://github.com/mmingji/ai-coding-skills.git
@@ -82,7 +83,7 @@ mkdir -p "$HOME/.agents/skills"
 cp -R ./skills/* "$HOME/.agents/skills/"
 ```
 
-> **Tip for Proactive Triggers:** Because Skills load on demand, explicitly keep a one-line guardrail in your always-on `AGENTS.md` requiring `safe-delete` for every deletion (and optionally a one-line check to suggest `session-handoff` when a session gets long). See [ai-coding-starter-kit · templates/AGENTS.md](https://github.com/mmingji/ai-coding-starter-kit/blob/main/templates/AGENTS.md).
+> **Tip for Proactive Triggers:** Because Skills load on demand, keep brief one-line guardrails in your always-on `AGENTS.md` requiring `safe-delete` for every deletion, `ui-proposal-visuals` so UI proposals always include scope-matched visual comparisons rather than text alone, and optionally `session-handoff` when a session gets long. See [ai-coding-starter-kit · templates/AGENTS.md](https://github.com/mmingji/ai-coding-starter-kit/blob/main/templates/AGENTS.md).
 
 ---
 
@@ -108,7 +109,7 @@ cp -R ./skills/* "$HOME/.agents/skills/"
 
 ### Verification
 
-Run the zero-dependency test suite (validating all 6 `SKILL.md` manifests plus full `safe-delete` circuit breakers and live Windows recycle-bin tests):
+Run the zero-dependency test suite (validating all 7 `SKILL.md` manifests plus full `safe-delete` circuit breakers and live Windows recycle-bin tests):
 
 ```bash
 npm test
