@@ -135,6 +135,10 @@ npm test
 
 ![local-git-backup & session-handoff Flow](./assets/backup-handoff-flow.png)
 
+### 5. `ui-proposal-visuals` — Scope-Tiered Visual UI Proposals
+
+![ui-proposal-visuals Scope-Tiered Visual Flow](./assets/ui-proposal-visuals-flow.png)
+
 ---
 
 ## Repository Layout

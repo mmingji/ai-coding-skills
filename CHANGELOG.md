@@ -7,6 +7,7 @@
 ### 新增与改进
 - **新增第 7 项通用按需技能 `skills/ui-proposal-visuals/`**：面向所有 GUI 项目的界面优化与重构提案，完全脱离具体项目绑定——要求先只读核查真实基线，再按改动体量分级出图（**L1 局部微调**出紧凑局部对比卡、**L2 页面级改造**出多方案完整设备屏展板、**L3 体系级重构**出可交互多页完整原型），明确“界面色值/布局/SVG 图标必须精准 HTML+CSS+SVG 渲染，仅非几何插画/情绪板用生图工具”的选型红线，并兼容多 Agent 交付形态（内嵌制品 / 独立展板 / 本地 HTML 与无头截图）。
 - 同步更新双语 `README.md` / `README.en.md`、`SETUP-PROMPT.md`（纳入 `ui-proposal-visuals` 常驻触发钩子指引）、`package.json` 及 `scripts/validate-skills.test.mjs` 自动化契约校验。
+- **补齐第 7 项技能高清视觉资产**：新增同风格 2560px 流程图 `assets/ui-proposal-visuals-flow.png` 并纳入双语 README 与资产自动校验；重绘 `assets/repo-layout.png` 同步展示全部 7 项技能子目录与 7 张视觉图集。
 
 ## [1.1.1] - 2026-12-13
 

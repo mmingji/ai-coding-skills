@@ -174,6 +174,10 @@ npm test
 
 ![local-git-backup 与 session-handoff 只读归档与交接流程图](./assets/backup-handoff-flow.png)
 
+### 5. `ui-proposal-visuals`：界面方案按体量分级出图
+
+![ui-proposal-visuals 界面方案按体量分级出图流程图](./assets/ui-proposal-visuals-flow.png)
+
 ---
 
 ## 仓库目录组织
