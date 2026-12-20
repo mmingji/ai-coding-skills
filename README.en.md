@@ -83,7 +83,7 @@ mkdir -p "$HOME/.agents/skills"
 cp -R ./skills/* "$HOME/.agents/skills/"
 ```
 
-> **Tip for Proactive Triggers:** Because Skills load on demand, keep brief one-line guardrails in your always-on `AGENTS.md` requiring `safe-delete` for every deletion, `ui-proposal-visuals` so UI proposals always include scope-matched visual comparisons rather than text alone, and optionally `session-handoff` when a session gets long. See [ai-coding-starter-kit · templates/AGENTS.md](https://github.com/mmingji/ai-coding-starter-kit/blob/main/templates/AGENTS.md).
+> **Tip for Proactive Triggers:** Because Skills load on demand, keep brief one-line guardrails in your always-on `AGENTS.md` requiring `safe-delete` for every deletion, `ui-proposal-visuals` so UI proposals always include scope-matched visual comparisons rather than text alone (for DSH with `open-artifacts`, specify in `~/.dsh/AGENTS.md` to scope content with `ui-proposal-visuals` first, then render via `open-artifacts` with a `snapshot` image in chat for L1 to prevent skill routing conflicts), and optionally `session-handoff` when a session gets long. See [ai-coding-starter-kit · templates/AGENTS.md](https://github.com/mmingji/ai-coding-starter-kit/blob/main/templates/AGENTS.md).
 
 ---
 

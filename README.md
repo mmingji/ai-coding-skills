@@ -99,7 +99,7 @@ cp -R ./skills/* "$HOME/.agents/skills/"
 因为 Skills 采用渐进式按需加载，用户主动说出关键词（如“全盘交互巡检”“全项目扫一遍”）时 AI 会自动翻阅对应 `SKILL.md`；但以下三类场景属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）中保留简短常驻钩子：
 
 1. **强制拉起 `safe-delete`**：明确所有文件与目录删除均须经全局 `safe-delete` 技能走回收站与熔断执行（禁裸用 `Remove-Item`/`rm`/`del`/`rd`）；
-2. **界面方案必带图（`ui-proposal-visuals`）**：涉及界面、配色、图标、组件或布局的优化与改版方案，统一按改动体量附可视化对比图或交互原型，不只给纯文字；
+2. **界面方案必带图（`ui-proposal-visuals`）**：涉及界面、配色、图标、组件或布局的优化与改版方案，统一按改动体量附可视化对比图或交互原型，不只给纯文字（若在启用 `open-artifacts` 插件的 DSH 中使用，建议在 `~/.dsh/AGENTS.md` 写明“先按 `ui-proposal-visuals` 定体量与内容，再由 `open-artifacts` 画板承载呈现，L1 同时在正文附 `snapshot` 截图”，避免两套技能路由抢跑）；
 3. **主动提醒切换新会话（可选）**：若希望 AI 在阶段收口、上下文压缩或反复返工时主动询问是否生成交接稿，可在全局规约保留一行极简触发句指向 `session-handoff`。
 
 完整的常驻规约模板请参阅配套仓库：[ai-coding-starter-kit · templates/AGENTS.md](https://github.com/mmingji/ai-coding-starter-kit/blob/main/templates/AGENTS.md)。

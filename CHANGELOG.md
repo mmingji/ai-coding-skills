@@ -12,7 +12,7 @@
 - **完善 `interaction-audit` 轨道 B 口径与文档精炼**：
   - 轨道 B 新增首位维度「领域惯例与遗漏业务场景」（结合当前项目的行业背景与领域惯例单列「遗漏业务场景建议」），移除易反向误导 AI 的括号自约束，并补齐轨道 A 中途取消操作边界与轨道 B “仅提醒供拍板，不擅自扩范围”纪律；
   - 清理双语 README、`interaction-audit/SKILL.md`、`ui-proposal-visuals/SKILL.md` 及流程图中多余的“通用”和“脱离项目绑定”等演进期修饰语，同步重绘 2560px 高清流程图 `assets/interaction-audit-flow.png`。
-- **补齐 `ui-proposal-visuals` 非内嵌环境 L1 预览截图约定**：明确在不支持对话内嵌 HTML 的 Agent（如 DSH 画板或本地文件环境）通过画板/独立页交付 L1 局部对比时，同时在正文附一张静态对比截图（如 `snapshot` 或无头截图）。
+- **补齐 `ui-proposal-visuals` 非内嵌环境 L1 预览截图约定与 DSH 安装提示**：明确在不支持对话内嵌 HTML 的 Agent（如 DSH 画板或本地文件环境）通过画板/独立页交付 L1 局部对比时，同时在正文附一张静态对比截图（如 `snapshot` 或无头截图）；并在 `SETUP-PROMPT.md` 与双语 README 补充 DSH + `open-artifacts` 的 `~/.dsh/AGENTS.md` 串联分工提示，避免两套技能路由抢跑。
 
 ## [1.2.0] - 2026-12-14
 
