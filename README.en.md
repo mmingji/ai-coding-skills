@@ -15,7 +15,7 @@
 
 A **cross-agent collection of on-demand Agent Skills**, maintained as **Layer 2 (Progressive Disclosure)** alongside [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit).
 
-It bundles a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), local `git bundle` archiving (`local-git-backup`), a project-agnostic dual-track UX & logic audit (`interaction-audit`), two-phase repo cleanup (`project-cleanup`), upstream API integration auditing (`api-integration`), standardized five-section session handoffs (`session-handoff`), and scope-tiered visual UI proposal comparisons (`ui-proposal-visuals`).
+It bundles a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), local `git bundle` archiving (`local-git-backup`), a dual-track read-only UX & domain audit (`interaction-audit`), two-phase repo cleanup (`project-cleanup`), upstream API integration auditing (`api-integration`), standardized five-section session handoffs (`session-handoff`), and scope-tiered visual UI proposal comparisons (`ui-proposal-visuals`).
 
 Compatible with **Antigravity, DSH (DeepSeek Harness), Claude Code, Codex, Cursor**, and any tool discovering `skills/<skill-name>/SKILL.md`.
 
@@ -38,7 +38,7 @@ Modern AI coding agents load Skills via **Progressive Disclosure**: only each sk
 | --- | --- | --- | --- | --- |
 | `safe-delete` | Write (Recycle Bin + 6 Circuit Breakers) | Zero-dependency Node.js guard (`plan` / `apply` / `trash`) enforcing workspace jail, anti-symlink traversal, `.git`/`.env`/key protection, SHA-256 plan tokens, and OS recycle bin (fails closed; never falls back to permanent deletion) | Mandatory for any file or folder deletion | [`SKILL.md`](./skills/safe-delete/SKILL.md) · [`safe-delete.mjs`](./skills/safe-delete/scripts/safe-delete.mjs) |
 | `local-git-backup` | Read-only check + archive | Verifies working tree cleanliness, creates & verifies a full `git bundle --all`, and audits `.gitignore` assets into irreproducible media, rebuildable caches, and sensitive credentials requiring encryption | Milestone archiving or local cold backup | [`SKILL.md`](./skills/local-git-backup/SKILL.md) |
-| `interaction-audit` | **Strict Read-Only** | **Dual-track audit (reported separately, zero code edits)**:<br>1. **Track A (Code-Verified Bug Sweep)**: traces real multi-step user journeys for state drift, stale data, empty/error conflation, midnight/timezone bugs, rollback & concurrency issues with P0/P1/P2 severity and exact file/line citations;<br>2. **Track B (Product & UX Gap Review)**: steps outside current implementation across Onboarding → Daily Use → Long-Term Retention on 5 project-agnostic dimensions, listing Pain Point + Proposal + Scope (`Small`/`Medium`/`Large`) for approval | Post-MVP check, pre-QA sweep, or UX gap review | [`SKILL.md`](./skills/interaction-audit/SKILL.md) |
+| `interaction-audit` | **Strict Read-Only** | **Dual-track audit (reported separately, zero code edits)**:<br>1. **Track A (Code-Verified Bug Sweep)**: traces real multi-step user journeys for state drift, stale data, empty/error conflation, midnight/timezone bugs, cancellation, rollback & concurrency issues with P0/P1/P2 severity and exact file/line citations;<br>2. **Track B (Domain & UX Gap Review)**: steps outside current implementation using the project's domain conventions across Onboarding → Daily Use → Long-Term Retention on 6 dimensions (missing business scenarios + 5 UX baselines), listing Pain Point + Proposal + Scope (`Small`/`Medium`/`Large`) for approval | Post-MVP check, pre-QA sweep, or UX gap review | [`SKILL.md`](./skills/interaction-audit/SKILL.md) |
 | `project-cleanup` | Two-phase Read/Write (Confirm Deletes) | **Phase 1 (Read-Only)**: scans unused files (with confidence tiers), dead code, stale/missing comments, encoding/BOM issues, and drifted docs.<br>**Phase 2 (After Approval)**: deletes only via `safe-delete`, minimizes diff noise, and runs full build/lint/test verification | Post-refactor cleanup or milestone hygiene | [`SKILL.md`](./skills/project-cleanup/SKILL.md) |
 | `api-integration` | Read-Only Research + Docs | Exhaustively inventories upstream docs (forbids guesswork keyword searches), tracks revision chains back to earlier specs, maintains a 4-way gap matrix, and prunes integration docs to verified facts with redacted secrets | Third-party API onboarding or upstream spec updates | [`SKILL.md`](./skills/api-integration/SKILL.md) |
 | `session-handoff` | **Strict Read-Only** | Runs live Git checks (`status`, `HEAD`) across involved repos and emits a clean, copy-pasteable 5-section handoff prompt for starting a fresh conversation | Milestone closeout, heavy context, or cross-day resumption | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
@@ -105,11 +105,11 @@ cp -R ./skills/* "$HOME/.agents/skills/"
 3. Blocks literal wildcards (`*`, `?`).
 4. Blocks symlinks and Windows directory junctions via recursive `lstat`.
 5. Protects `.git` unconditionally; protects `.env*` (allowing `.env.example`), private keys/keystores, and optional per-project [`.safe-delete-protect`](./skills/safe-delete/.safe-delete-protect.example).
-6. Early-stop count/size caps + mandatory OS recycle bin (Windows `.NET SendToRecycleBin`, macOS Finder `osascript`, Linux `gio trash`).
+6. Early-stop count/size caps + mandatory OS recycle bin (Windows `.NET SendToRecycleBin`, macOS `/usr/bin/trash -s` with `NSFileManager` `osascript` fallback without Finder prompts, Linux `gio trash`).
 
 ### Verification
 
-Run the zero-dependency test suite (validating all 7 `SKILL.md` manifests plus full `safe-delete` circuit breakers and live Windows recycle-bin tests):
+Run the zero-dependency test suite (validating all 7 `SKILL.md` manifests plus full `safe-delete` circuit breakers and live Windows/macOS recycle-bin tests):
 
 ```bash
 npm test

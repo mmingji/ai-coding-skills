@@ -15,7 +15,7 @@
 
 一套**跨 AI 编程 Agent 通用的按需技能合集（Agent Skills）**，作为 [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit) 四层架构中的**第二层（按需加载层）**独立维护。
 
-涵盖安全删除守护脚本（工作区围栏 + 6 道硬熔断 + 校验令牌 + 系统回收站）、纯本地 Git 归档备份、脱离项目绑定的通用双轨交互巡检、两拍全项目清理、上游接口对接调研、标准五段式会话交接开场白，以及按改动体量分级出图的界面方案可视化提案。
+涵盖安全删除守护脚本（工作区围栏 + 6 道硬熔断 + 校验令牌 + 系统回收站）、纯本地 Git 归档备份、双轨只读交互巡检、两拍全项目清理、上游接口对接调研、标准五段式会话交接开场白，以及按改动体量分级出图的界面方案可视化提案。
 
 兼容 **Antigravity、DSH（DeepSeek Harness）、Claude Code、Codex、Cursor** 等所有支持标准 `skills/<skill-name>/SKILL.md` 规范的开发工具。
 
@@ -37,7 +37,7 @@
 | --- | --- | --- | --- | --- |
 | `safe-delete` | 写操作（回收站 + 6 道硬熔断） | 零依赖 Node.js 守护脚本（`plan` / `apply` / `trash`），强制工作区围栏、防软链穿透、保护 `.git`/`.env`/密钥并送入操作系统回收站，无回收站接口时直接中止绝不永久删除 | 任意文件或目录删除时强制触发 | [`SKILL.md`](./skills/safe-delete/SKILL.md) · [`safe-delete.mjs`](./skills/safe-delete/scripts/safe-delete.mjs) |
 | `local-git-backup` | 只读核查 + 打包归档 | 校验工作区洁净度后用 `git bundle` 打包完整提交历史并 `verify` 校验，同时盘点 `.gitignore` 中的不可再生素材、可重建缓存与需加密敏感文件 | 阶段归档、迁移或本地冷备份 | [`SKILL.md`](./skills/local-git-backup/SKILL.md) |
-| `interaction-audit` | **严格只读** | **通用双轨全盘交互巡检（分开汇报、不改代码）**：<br>① **轨道 A（存量排雷）**：按用户多步路径源码取证查状态联动、残留、三态分离、时区、回滚与并发，P0/P1/P2 分级附源码依据；<br>② **轨道 B（脱离现状的通用体验审视）**：沿「首次上手 → 日常高频 → 长期留存」从 5 个项目无关维度单列刚需缺口与改动量级（小/中/大）供拍板 | 核心功能跑通后、提测前或评估体验断层 | [`SKILL.md`](./skills/interaction-audit/SKILL.md) |
+| `interaction-audit` | **严格只读** | **双轨只读全盘交互巡检（分开汇报、不改代码）**：<br>① **轨道 A（存量排雷）**：按用户多步路径源码取证查状态联动、残留、三态分离、时区、取消回滚与并发，P0/P1/P2 分级附源码依据；<br>② **轨道 B（脱离现状的业务场景与体验缺口审视）**：结合项目行业背景与领域惯例，沿「首次上手 → 日常高频 → 长期留存」从 6 个维度单列遗漏业务场景与体验缺口及改动量级（小/中/大），仅提醒供拍板 | 核心功能跑通后、提测前或评估体验断层 | [`SKILL.md`](./skills/interaction-audit/SKILL.md) |
 | `project-cleanup` | 两拍读写清理（删文件须确认） | **全项目扫一遍**：第一拍只读扫描无用文件、死代码、失真注释、乱码与过时文档并分级汇报；第二拍确认后经 `safe-delete` 清理并实跑全套验证 | 大重构收尾、阶段合并或清理代码债 | [`SKILL.md`](./skills/project-cleanup/SKILL.md) |
 | `api-integration` | 只读调研 + 建档 | **上游对接与调研**：全量通扫上游文档（禁猜名检索冒充全量）、修订溯源、维护四类差异对照表（双方都有 / 上游有我方未接 / 我方有上游没有 / 都没有）并定期瘦身《对接说明》 | 接入第三方 API 或上游对接包更新 | [`SKILL.md`](./skills/api-integration/SKILL.md) |
 | `session-handoff` | **严格只读** | **会话交接开场白**：实测核对相关仓库路径、分支、最新提交与洁净度，输出简洁可粘贴的标准五段式新会话开场白 | 长会话收口、上下文变重或跨天切主题 | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
@@ -145,7 +145,7 @@ node "<SKILL_DIR>/scripts/safe-delete.mjs" trash --root "<项目根目录>" -- "
 | 平台 | 回收站实现 | 状态 |
 | --- | --- | --- |
 | Windows | `.NET Microsoft.VisualBasic.FileIO.FileSystem`（`SendToRecycleBin`，Base64 命令 + UTF-8 JSON 防中文乱码与注入） | 已完整实测（含 GitHub Actions CI） |
-| macOS | `osascript` 调用 Finder 移入废纸篓 | 已内置实现（欢迎实机反馈） |
+| macOS | 优先系统内置 `/usr/bin/trash -s`，旧版 macOS 自动经 `osascript` 调用原生 `Foundation` `NSFileManager` 移入废纸篓（零 Finder 授权弹窗） | 已纳入 GitHub Actions macOS CI 自动实测 |
 | Linux | `gio trash`（依赖 GLib `gio`，缺失时报错中止不永久删） | 已内置实现 |
 
 运行全套自动化校验（技能元数据与契约校验 + `safe-delete` 全部熔断与真实回收站回归测试，无需安装任何 npm 依赖）：
@@ -158,9 +158,9 @@ npm test
 
 ## 其他核心技能执行流程图
 
-### 1. `interaction-audit`：通用双轨只读交互巡检
+### 1. `interaction-audit`：双轨只读交互巡检
 
-![interaction-audit 通用双轨只读交互巡检流程图](./assets/interaction-audit-flow.png)
+![interaction-audit 双轨只读交互巡检流程图](./assets/interaction-audit-flow.png)
 
 ### 2. `project-cleanup`：两拍全项目清理
 

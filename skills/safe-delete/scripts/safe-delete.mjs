@@ -661,28 +661,96 @@ function moveToWindowsRecycleBin(targets) {
   }
 }
 
+// macOS 旧版兜底（无 /usr/bin/trash 时）：通过 AppleScriptObjC 直接调用 Cocoa NSFileManager，
+// 完全不经过 Finder，避免触发 -1728 路径解析错与 -1743 隐私自动化授权弹窗，支持单次进程批量移入废纸篓。
+export const MAC_FOUNDATION_TRASH_SCRIPT = [
+  'use framework "Foundation"',
+  "use scripting additions",
+  "on run argv",
+  "  set fileManager to current application's NSFileManager's defaultManager()",
+  "  repeat with targetPath in argv",
+  "    set pathText to targetPath as text",
+  "    set fileURL to current application's NSURL's fileURLWithPath:pathText",
+  "    set {didSucceed, resultingURL, errObj} to fileManager's trashItemAtURL:fileURL resultingItemURL:(reference) |error|:(reference)",
+  "    if not (didSucceed as boolean) then",
+  "      if errObj is not missing value then",
+  '        error (pathText & ": " & ((errObj\'s localizedDescription()) as text))',
+  "      else",
+  '        error (pathText & ": failed to move to Trash")',
+  "      end if",
+  "    end if",
+  "  end repeat",
+  "end run",
+].join("\n");
+
+/**
+ * 检测指定可执行文件是否存在且具备执行权限（用于运行期探测系统内置 /usr/bin/trash）。
+ */
+export function hasExecutable(binPath) {
+  try {
+    fs.accessSync(binPath, fs.constants.X_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 构造 macOS 废纸篓执行命令：
+ * 1. 优先使用系统自带 /usr/bin/trash -s（macOS 14/15+，遇错立即中止且不依赖 Finder）；
+ * 2. 旧版 macOS 自动回退至 osascript + Cocoa Foundation NSFileManager（同样零 Finder 授权弹窗）。
+ * 所有路径此前均已由 resolveAndFenceTarget 规范化为 "/" 开头的绝对路径，不存在以 "-" 开头误判选项的风险。
+ */
+export function buildMacTrashCommand(
+  targets,
+  { useNativeTrash = hasExecutable("/usr/bin/trash") } = {},
+) {
+  const paths = targets.map((t) => t.path);
+  if (useNativeTrash) {
+    return {
+      strategy: "native-trash",
+      command: "/usr/bin/trash",
+      args: ["-s", ...paths],
+    };
+  }
+  return {
+    strategy: "foundation-osascript",
+    command: "osascript",
+    args: ["-e", MAC_FOUNDATION_TRASH_SCRIPT, ...paths],
+  };
+}
+
+/**
+ * 直接经 Cocoa Foundation NSFileManager（osascript）将目标批量移入 macOS 废纸篓。
+ * 独立导出以便在 macOS 14/15+ 的 CI 与实机环境中也能单独回归验证旧版兜底路径。
+ */
+export function moveToMacTrashViaFoundation(targets) {
+  const { command, args } = buildMacTrashCommand(targets, { useNativeTrash: false });
+  try {
+    execFileSync(command, args, {
+      stdio: ["ignore", "pipe", "pipe"],
+      encoding: "utf8",
+    });
+  } catch (err) {
+    throw createGuardError(
+      "RECYCLE_FAILED",
+      `移入 macOS 废纸篓失败（已中止，未执行永久删除）：${(err.stderr || err.message || "").trim()}`,
+    );
+  }
+}
+
 function moveToMacTrash(targets) {
-  for (const t of targets) {
-    try {
-      execFileSync(
-        "osascript",
-        [
-          "-e",
-          "on run argv",
-          "-e",
-          'tell application "Finder" to delete POSIX file (item 1 of argv)',
-          "-e",
-          "end run",
-          t.path,
-        ],
-        { stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" },
-      );
-    } catch (err) {
-      throw createGuardError(
-        "RECYCLE_FAILED",
-        `移入 macOS 废纸篓失败（已中止，未执行永久删除）：${(err.stderr || err.message || "").trim()}`,
-      );
-    }
+  const { command, args } = buildMacTrashCommand(targets);
+  try {
+    execFileSync(command, args, {
+      stdio: ["ignore", "pipe", "pipe"],
+      encoding: "utf8",
+    });
+  } catch (err) {
+    throw createGuardError(
+      "RECYCLE_FAILED",
+      `移入 macOS 废纸篓失败（已中止，未执行永久删除）：${(err.stderr || err.message || "").trim()}`,
+    );
   }
 }
 

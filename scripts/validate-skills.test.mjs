@@ -98,7 +98,7 @@ test("safe-delete 技能脚本、测试与全部视觉流程图资产完整", ()
   }
 });
 
-test("interaction-audit 保持双轨只读核心契约", () => {
+test("interaction-audit 保持双轨只读核心契约与领域业务场景维度", () => {
   const content = fs.readFileSync(
     path.join(SKILLS_DIR, "interaction-audit", "SKILL.md"),
     "utf8",
@@ -106,6 +106,12 @@ test("interaction-audit 保持双轨只读核心契约", () => {
   assert.ok(content.includes("严格只读"), "interaction-audit 必须声明严格只读红线");
   assert.ok(content.includes("轨道 A"), "interaction-audit 必须包含轨道 A");
   assert.ok(content.includes("轨道 B"), "interaction-audit 必须包含轨道 B");
+  assert.ok(content.includes("领域惯例与遗漏业务场景"), "轨道 B 必须包含领域惯例与遗漏业务场景维度");
+  assert.equal(
+    content.includes("严禁绑定任何特定历史项目"),
+    false,
+    "轨道 B 不应包含易误导 AI 忽略当前行业背景的括号禁令",
+  );
 });
 
 test("ui-proposal-visuals 保持按体量分级出图与精准渲染核心契约", () => {

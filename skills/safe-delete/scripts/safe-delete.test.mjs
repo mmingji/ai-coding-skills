@@ -6,7 +6,7 @@
  *    内置与项目 .safe-delete-protect 双向保护、数量与体积上限熔断）
  * 2. 两阶段 plan -> apply 校验令牌防篡改、过期拦截与执行前二次复核
  * 3. CLI 契约（stdout 纯 JSON、stderr 纯文本 [OK]/[ERR] 无 emoji、退出码）
- * 4. Windows 真实回收站 API 端到端实测（含中文与空格路径）
+ * 4. Windows / macOS 真实回收站 API 端到端实测（含中文与空格路径）与 macOS 命令构造单测
  */
 
 import test from "node:test";
@@ -24,6 +24,8 @@ import {
   createPlan,
   applyPlan,
   trashDirectly,
+  buildMacTrashCommand,
+  moveToMacTrashViaFoundation,
 } from "./safe-delete.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -366,6 +368,34 @@ test("两阶段 plan -> apply：校验令牌防篡改、过期拦截与执行前
   }
 });
 
+test("macOS 废纸篓命令构造：优先 /usr/bin/trash -s，旧系统回退 Foundation 无 Finder 依赖", () => {
+  const sampleTargets = [
+    { path: "/Users/demo/project/测试 文件.txt", type: "file" },
+    { path: "/Users/demo/project/draft dir", type: "dir" },
+  ];
+
+  const nativeCmd = buildMacTrashCommand(sampleTargets, { useNativeTrash: true });
+  assert.equal(nativeCmd.strategy, "native-trash");
+  assert.equal(nativeCmd.command, "/usr/bin/trash");
+  assert.deepEqual(nativeCmd.args, [
+    "-s",
+    "/Users/demo/project/测试 文件.txt",
+    "/Users/demo/project/draft dir",
+  ]);
+
+  const fallbackCmd = buildMacTrashCommand(sampleTargets, { useNativeTrash: false });
+  assert.equal(fallbackCmd.strategy, "foundation-osascript");
+  assert.equal(fallbackCmd.command, "osascript");
+  assert.equal(fallbackCmd.args[0], "-e");
+  assert.ok(fallbackCmd.args[1].includes('use framework "Foundation"'));
+  assert.ok(fallbackCmd.args[1].includes("trashItemAtURL"));
+  assert.equal(fallbackCmd.args[1].includes("Finder"), false, "兜底脚本不得依赖 Finder 避免授权弹窗与 -1728");
+  assert.deepEqual(fallbackCmd.args.slice(2), [
+    "/Users/demo/project/测试 文件.txt",
+    "/Users/demo/project/draft dir",
+  ]);
+});
+
 test("端到端 CLI 与真实系统回收站实测（含中文和空格路径）", () => {
   const { base, workspace } = makeSandbox();
   try {
@@ -424,6 +454,19 @@ test("端到端 CLI 与真实系统回收站实测（含中文和空格路径）
     assert.notEqual(errRes.exitCode, 0);
     assert.match(errRes.stderr, /^\[ERR\] \(TARGET_WILDCARD\)/m);
     assert.equal(JSON.parse(errRes.stdout).code, "TARGET_WILDCARD");
+
+    // 场景 D（macOS 专项）：额外实测 Foundation NSFileManager 兜底路径（即使主机已自带 /usr/bin/trash）
+    if (process.platform === "darwin") {
+      const macFallbackFile = path.join(workspace, "mac 兜底 中文测试.txt");
+      fs.writeFileSync(macFallbackFile, "mac foundation fallback probe", "utf8");
+      moveToMacTrashViaFoundation([{ path: macFallbackFile, type: "file" }]);
+      assert.equal(fs.existsSync(macFallbackFile), false);
+
+      assert.throws(
+        () => moveToMacTrashViaFoundation([{ path: path.join(workspace, "不存在的路径.txt"), type: "file" }]),
+        (e) => e.code === "RECYCLE_FAILED",
+      );
+    }
   } finally {
     cleanupSandbox(base);
   }

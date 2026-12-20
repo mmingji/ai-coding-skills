@@ -2,6 +2,17 @@
 
 本文件记录 `ai-coding-skills` 的主要版本演进。
 
+## [1.2.1] - 2026-12-20
+
+### 修复与改进
+- **修复 `safe-delete` 在 macOS 下移入废纸篓触发 Finder `-1728` 错误的问题**：
+  - 优先探测并调用系统自带 `/usr/bin/trash -s`（macOS 14/15+，遇错立即中止、零 Finder 权限弹窗）；
+  - 旧版 macOS 自动回退至 `osascript` 调用原生 Cocoa `Foundation` `NSFileManager`（`trashItemAtURL:resultingItemURL:error:`），彻底摆脱 Finder 依赖与 `-1728` / `-1743` 报错，并支持单次进程批量移入；
+  - 新增跨平台 macOS 命令构造单元测试、`darwin` 专属兜底路径实测及 GitHub Actions `test-macos`（`macos-latest`）CI 矩阵。
+- **完善 `interaction-audit` 轨道 B 口径与文档精炼**：
+  - 轨道 B 新增首位维度「领域惯例与遗漏业务场景」（结合当前项目的行业背景与领域惯例单列「遗漏业务场景建议」），移除易反向误导 AI 的括号自约束，并补齐轨道 A 中途取消操作边界与轨道 B “仅提醒供拍板，不擅自扩范围”纪律；
+  - 清理双语 README、`interaction-audit/SKILL.md`、`ui-proposal-visuals/SKILL.md` 及流程图中多余的“通用”和“脱离项目绑定”等演进期修饰语，同步重绘 2560px 高清流程图 `assets/interaction-audit-flow.png`。
+
 ## [1.2.0] - 2026-12-14
 
 ### 新增与改进
