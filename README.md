@@ -7,7 +7,7 @@
 <p align="left">
   <a href="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml"><img src="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/Skills-7%20Modular-blue.svg" alt="7 Modular Skills">
+  <img src="https://img.shields.io/badge/Skills-8%20Modular-blue.svg" alt="8 Modular Skills">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18%20(safe--delete)-brightgreen.svg" alt="Node.js >= 18">
   <img src="https://img.shields.io/badge/Dependencies-0-success.svg" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20DSH%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
@@ -15,7 +15,7 @@
 
 一套**跨 AI 编程 Agent 通用的按需技能合集（Agent Skills）**，作为 [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit) 四层架构中的**第二层（按需加载层）**独立维护。
 
-涵盖安全删除守护脚本（工作区围栏 + 6 道硬熔断 + 校验令牌 + 系统回收站）、纯本地 Git 归档备份、双轨只读交互巡检、两拍全项目清理、上游接口对接调研、标准五段式会话交接开场白，以及按改动体量分级出图的界面方案可视化提案。
+涵盖安全删除守护脚本（工作区围栏 + 6 道硬熔断 + 校验令牌 + 系统回收站）、纯本地 Git 归档备份、双轨只读交互巡检、两拍全项目清理、上游接口对接调研、标准五段式会话交接开场白、按改动体量分级出图的界面方案可视化提案，以及界面文案瘦身与存量两拍审查。
 
 兼容 **Antigravity、DSH（DeepSeek Harness）、Claude Code、Codex、Cursor** 等所有支持标准 `skills/<skill-name>/SKILL.md` 规范的开发工具。
 
@@ -27,11 +27,11 @@
 
 将带脚本工具与低频长流程收口到独立合集仓库后：
 - 全局常驻规约 `AGENTS.md` 得以保持极简聚焦，核心安全红线不被低频细则稀释；
-- 克隆本仓库一次，即可离线装齐全部 7 项跨项目技能（含零依赖安全删除脚本），无需跨多个仓库拼装。
+- 克隆本仓库一次，即可离线装齐全部 8 项跨项目技能（含零依赖安全删除脚本），无需跨多个仓库拼装。
 
 ---
 
-## 全部 7 项技能清单
+## 全部 8 项技能清单
 
 | Skill 名称 | 权限属性 | 核心能力与边界 | 典型触发场景 | 直达文件 |
 | --- | --- | --- | --- | --- |
@@ -42,12 +42,13 @@
 | `api-integration` | 只读调研 + 建档 | **上游对接与调研**：全量通扫上游文档（禁猜名检索冒充全量）、修订溯源、维护四类差异对照表（双方都有 / 上游有我方未接 / 我方有上游没有 / 都没有）并定期瘦身《对接说明》 | 接入第三方 API 或上游对接包更新 | [`SKILL.md`](./skills/api-integration/SKILL.md) |
 | `session-handoff` | **严格只读** | **会话交接开场白**：实测核对相关仓库路径、分支、最新提交与洁净度，输出简洁可粘贴的标准五段式新会话开场白 | 长会话收口、上下文变重或跨天切主题 | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
 | `ui-proposal-visuals` | **只读调研 + 可视化提案** | **界面方案按体量分级出图**：按 L1 局部微调（紧凑局部对比卡，含放大与 1:1 实景；非内嵌画板/独立页交付时正文附对比截图）/ L2 页面级改造（多方案完整设备屏展板）/ L3 体系级重构（可交互多页完整原型）出图供拍板，明确精准 HTML+CSS+SVG 与生图边界，拍板前不改业务代码 | 任意界面、配色、图标、布局优化或 UI 重构提案时 | [`SKILL.md`](./skills/ui-proposal-visuals/SKILL.md) |
+| `ui-copy-trim` | 两拍读写审查（改前须确认） | **界面文案瘦身与审查**：内置界面文案 8 条删减准则（直接命名动作、不写实现口径与后台机制、只留关键不可逆后果、不复读标题、用控件替代说明段落等）；存量清理走第一拍只读扫描输出「改前/改后」对照表与受影响测试清单，确认后第二拍最小改动落地并将脆弱字面断言迁移为行为与数据结果断言 | 编写/改版 UI 文案、存量说明文字瘦身或解耦文案脆弱断言时 | [`SKILL.md`](./skills/ui-copy-trim/SKILL.md) |
 
 ---
 
 ## 快速安装
 
-使用 `safe-delete` 脚本需本机已安装 **Node.js `>= 18`**（零第三方 npm 依赖）；其余 6 项为纯 Markdown 工作流，无运行时依赖。
+使用 `safe-delete` 脚本需本机已安装 **Node.js `>= 18`**（零第三方 npm 依赖）；其余 7 项为纯 Markdown 工作流，无运行时依赖。
 
 ### 1. 克隆本仓库
 
@@ -64,7 +65,7 @@ cd ai-coding-skills
 - 只读探测本机 OS/Shell、`node -v`、回收站前置环境与现有全局规则文件；
 - 干净安装你勾选的技能（零嵌套），并**只在本机安装副本中**将 `safe-delete/SKILL.md` 的 `<SKILL_DIR>` 替换为真实绝对路径、精简无关系统的终端提示（不改本仓库源码）；
 - 实跑本机 `safe-delete.test.mjs` 验证回收站真正可用；
-- **若你未搭配 `ai-coding-starter-kit`**：经你确认后，在你现有全局规则文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）末尾增量追加 2 至 3 行轻量常驻钩子（不覆盖原规则）。
+- **若你未搭配 `ai-coding-starter-kit`**：经你确认后，在你现有全局规则文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）末尾增量追加 2 至 4 行轻量常驻钩子（不覆盖原规则）。
 
 #### 方式二：手动命令行复制
 
@@ -72,7 +73,7 @@ cd ai-coding-skills
 - **全局生效（推荐）**：`~/.agents/skills/`（Windows 为 `%USERPROFILE%\.agents\skills\`，Antigravity、DSH 等主流工具均直接自动发现；DSH 亦支持 `~/.dsh/skills/`）
 - **单项目生效**：`<你的项目根目录>/.agents/skills/`（DSH 亦支持 `<项目根目录>/.dsh/skills/`）
 
-**Windows (PowerShell) 一键安装 / 安全升级全部 7 项到全局**（逐文件按相对路径写入，重复运行升级也不会产生 `safe-delete\safe-delete\` 二级嵌套）：
+**Windows (PowerShell) 一键安装 / 安全升级全部 8 项到全局**（逐文件按相对路径写入，重复运行升级也不会产生 `safe-delete\safe-delete\` 二级嵌套）：
 
 ```powershell
 $src = (Resolve-Path ".\skills").Path
@@ -85,7 +86,7 @@ Get-ChildItem -LiteralPath $src -File -Recurse | ForEach-Object {
 }
 ```
 
-**macOS / Linux 一键安装 / 升级全部 7 项到全局：**
+**macOS / Linux 一键安装 / 升级全部 8 项到全局：**
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
@@ -94,13 +95,14 @@ cp -R ./skills/* "$HOME/.agents/skills/"
 
 > 若只需按需安装某一项（例如仅安装 `safe-delete`），只复制对应的单个子目录内容即可（如 `skills/safe-delete/` → `~/.agents/skills/safe-delete/`）；Windows 更新已有技能目录时同样建议按文件覆盖，避免 PowerShell `Copy-Item -Recurse` 产生嵌套子目录。
 
-### 3. 强烈建议：在全局 `AGENTS.md` 中保留三条轻量触发钩子
+### 3. 强烈建议：在全局 `AGENTS.md` 中保留四条轻量触发钩子
 
-因为 Skills 采用渐进式按需加载，用户主动说出关键词（如“全盘交互巡检”“全项目扫一遍”）时 AI 会自动翻阅对应 `SKILL.md`；但以下三类场景属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）中保留简短常驻钩子：
+因为 Skills 采用渐进式按需加载，用户主动说出关键词（如“全盘交互巡检”“全项目扫一遍”）时 AI 会自动翻阅对应 `SKILL.md`；但以下四类场景属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）中保留简短常驻钩子：
 
 1. **强制拉起 `safe-delete`**：明确所有文件与目录删除均须经全局 `safe-delete` 技能走回收站与熔断执行（禁裸用 `Remove-Item`/`rm`/`del`/`rd`）；
 2. **界面方案必带图（`ui-proposal-visuals`）**：涉及界面、配色、图标、组件或布局的优化与改版方案，统一按改动体量附可视化对比图或交互原型，不只给纯文字（若在启用 `open-artifacts` 插件的 DSH 中使用，建议在 `~/.dsh/AGENTS.md` 写明“先按 `ui-proposal-visuals` 定体量与内容，再由 `open-artifacts` 画板承载呈现，L1 同时在正文附 `snapshot` 截图”，避免两套技能路由抢跑）；
-3. **主动提醒切换新会话（可选）**：若希望 AI 在阶段收口、上下文压缩或反复返工时主动询问是否生成交接稿，可在全局规约保留一行极简触发句指向 `session-handoff`。
+3. **界面文案极简与测试解耦（`ui-copy-trim`）**：明确界面只写操作者当下需要的字段、数值、状态、校验提示与不可逆后果，不写实现口径与演示边界长句；测试断言交互行为与数据结果，不逐字锁定解释性长文案，存量清理统一调用 `ui-copy-trim`；
+4. **主动提醒切换新会话（可选）**：若希望 AI 在阶段收口、上下文压缩或反复返工时主动询问是否生成交接稿，可在全局规约保留一行极简触发句指向 `session-handoff`。
 
 完整的常驻规约模板请参阅配套仓库：[ai-coding-starter-kit · templates/AGENTS.md](https://github.com/mmingji/ai-coding-starter-kit/blob/main/templates/AGENTS.md)。
 

@@ -7,7 +7,7 @@
 <p align="left">
   <a href="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml"><img src="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/Skills-7%20Modular-blue.svg" alt="7 Modular Skills">
+  <img src="https://img.shields.io/badge/Skills-8%20Modular-blue.svg" alt="8 Modular Skills">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18%20(safe--delete)-brightgreen.svg" alt="Node.js >= 18">
   <img src="https://img.shields.io/badge/Dependencies-0-success.svg" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20DSH%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
@@ -15,7 +15,7 @@
 
 A **cross-agent collection of on-demand Agent Skills**, maintained as **Layer 2 (Progressive Disclosure)** alongside [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit).
 
-It bundles a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), local `git bundle` archiving (`local-git-backup`), a dual-track read-only UX & domain audit (`interaction-audit`), two-phase repo cleanup (`project-cleanup`), upstream API integration auditing (`api-integration`), standardized five-section session handoffs (`session-handoff`), and scope-tiered visual UI proposal comparisons (`ui-proposal-visuals`).
+It bundles a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), local `git bundle` archiving (`local-git-backup`), a dual-track read-only UX & domain audit (`interaction-audit`), two-phase repo cleanup (`project-cleanup`), upstream API integration auditing (`api-integration`), standardized five-section session handoffs (`session-handoff`), scope-tiered visual UI proposal comparisons (`ui-proposal-visuals`), and minimal UI microcopy trimming & audit (`ui-copy-trim`).
 
 Compatible with **Antigravity, DSH (DeepSeek Harness), Claude Code, Codex, Cursor**, and any tool discovering `skills/<skill-name>/SKILL.md`.
 
@@ -28,11 +28,11 @@ Compatible with **Antigravity, DSH (DeepSeek Harness), Claude Code, Codex, Curso
 Modern AI coding agents load Skills via **Progressive Disclosure**: only each skill's `name` and one-line `description` stay in the session index, and the full `SKILL.md` instructions are loaded only when relevant. Keeping script-backed tools and deep specialty workflows here ensures:
 
 - Your always-on `AGENTS.md` stays short and sharp without instruction dilution;
-- Cloning one repository installs all 7 reusable skills offline with zero external npm dependencies or Git submodule friction.
+- Cloning one repository installs all 8 reusable skills offline with zero external npm dependencies or Git submodule friction.
 
 ---
 
-## The 7 Included Skills
+## The 8 Included Skills
 
 | Skill | Access Level | Core Capability & Boundaries | When to Trigger | Source |
 | --- | --- | --- | --- | --- |
@@ -43,12 +43,13 @@ Modern AI coding agents load Skills via **Progressive Disclosure**: only each sk
 | `api-integration` | Read-Only Research + Docs | Exhaustively inventories upstream docs (forbids guesswork keyword searches), tracks revision chains back to earlier specs, maintains a 4-way gap matrix, and prunes integration docs to verified facts with redacted secrets | Third-party API onboarding or upstream spec updates | [`SKILL.md`](./skills/api-integration/SKILL.md) |
 | `session-handoff` | **Strict Read-Only** | Runs live Git checks (`status`, `HEAD`) across involved repos and emits a clean, copy-pasteable 5-section handoff prompt for starting a fresh conversation | Milestone closeout, heavy context, or cross-day resumption | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
 | `ui-proposal-visuals` | **Read-Only + Visual Proposal** | **Scope-tiered visual UI proposals**: scales visuals by scope — L1 local micro-tweaks (compact inline card with zoom + 1:1 context; attaches a static preview screenshot in chat when delivered via non-inline board/page), L2 page-level redesigns (side-by-side multi-screen board), L3 full UI overhauls (interactive multi-page prototype) — enforcing crisp HTML/CSS/SVG over blurry image generation and zero code edits before approval | Any UI, palette, icon, layout, or redesign proposal | [`SKILL.md`](./skills/ui-proposal-visuals/SKILL.md) |
+| `ui-copy-trim` | Two-phase Read/Write (Confirm Edits) | **UI copy trimming & audit**: 8 microcopy pruning rules (name actions instead of describing features, omit implementation/storage/demo boilerplate, keep only critical irreversible consequences, avoid repeating headings, replace prose with controls) plus a two-phase audit for existing screens (read-only Before/After table + affected test inventory first, then minimal edits and decoupling brittle copy assertions into behavioral assertions) | Writing/revising UI copy, trimming existing explanatory prose, or decoupling copy-locked tests | [`SKILL.md`](./skills/ui-copy-trim/SKILL.md) |
 
 ---
 
 ## Quick Installation
 
-`safe-delete` requires **Node.js `>= 18`** (zero third-party dependencies). The other 6 skills are pure Markdown workflows.
+`safe-delete` requires **Node.js `>= 18`** (zero third-party dependencies). The other 7 skills are pure Markdown workflows.
 
 ```bash
 git clone https://github.com/mmingji/ai-coding-skills.git
@@ -57,7 +58,7 @@ cd ai-coding-skills
 
 ### Option 1: AI-Guided Installation & Localization (Recommended — Especially Standalone)
 
-Paste [`SETUP-PROMPT.md`](./SETUP-PROMPT.md) into your AI coding agent (replacing `<你的 ai-coding-skills 目录>`). The agent will probe your OS/shell, Node.js version, recycle-bin availability, and global rules file, install selected skills cleanly (without nested folders), localize **only your installed local copies** (filling the real absolute path of `safe-delete.mjs` and pruning unrelated shell notes without touching this repo), verify `safe-delete.test.mjs`, and — if you are **not** using `ai-coding-starter-kit` — optionally append a minimal 2-to-3-line trigger hook to your existing global rules file after confirmation.
+Paste [`SETUP-PROMPT.md`](./SETUP-PROMPT.md) into your AI coding agent (replacing `<你的 ai-coding-skills 目录>`). The agent will probe your OS/shell, Node.js version, recycle-bin availability, and global rules file, install selected skills cleanly (without nested folders), localize **only your installed local copies** (filling the real absolute path of `safe-delete.mjs` and pruning unrelated shell notes without touching this repo), verify `safe-delete.test.mjs`, and — if you are **not** using `ai-coding-starter-kit` — optionally append minimal 2-to-4-line trigger hooks to your existing global rules file after confirmation.
 
 ### Option 2: Manual CLI Copy
 
@@ -83,7 +84,7 @@ mkdir -p "$HOME/.agents/skills"
 cp -R ./skills/* "$HOME/.agents/skills/"
 ```
 
-> **Tip for Proactive Triggers:** Because Skills load on demand, keep brief one-line guardrails in your always-on `AGENTS.md` requiring `safe-delete` for every deletion, `ui-proposal-visuals` so UI proposals always include scope-matched visual comparisons rather than text alone (for DSH with `open-artifacts`, specify in `~/.dsh/AGENTS.md` to scope content with `ui-proposal-visuals` first, then render via `open-artifacts` with a `snapshot` image in chat for L1 to prevent skill routing conflicts), and optionally `session-handoff` when a session gets long. See [ai-coding-starter-kit · templates/AGENTS.md](https://github.com/mmingji/ai-coding-starter-kit/blob/main/templates/AGENTS.md).
+> **Tip for Proactive Triggers:** Because Skills load on demand, keep brief one-line guardrails in your always-on `AGENTS.md` requiring `safe-delete` for every deletion, `ui-proposal-visuals` so UI proposals always include scope-matched visual comparisons rather than text alone (for DSH with `open-artifacts`, specify in `~/.dsh/AGENTS.md` to scope content with `ui-proposal-visuals` first, then render via `open-artifacts` with a `snapshot` image in chat for L1 to prevent skill routing conflicts), `ui-copy-trim` to keep UI microcopy minimal and keep tests asserting behavior rather than long prose, and optionally `session-handoff` when a session gets long. See [ai-coding-starter-kit · templates/AGENTS.md](https://github.com/mmingji/ai-coding-starter-kit/blob/main/templates/AGENTS.md).
 
 ---
 
@@ -109,7 +110,7 @@ cp -R ./skills/* "$HOME/.agents/skills/"
 
 ### Verification
 
-Run the zero-dependency test suite (validating all 7 `SKILL.md` manifests plus full `safe-delete` circuit breakers and live Windows/macOS recycle-bin tests):
+Run the zero-dependency test suite (validating all 8 `SKILL.md` manifests plus full `safe-delete` circuit breakers and live Windows/macOS recycle-bin tests):
 
 ```bash
 npm test

@@ -1,7 +1,7 @@
 {
   "name": "ai-coding-skills",
-  "version": "1.2.1",
-  "description": "Cross-agent on-demand skills collection pairing with ai-coding-starter-kit: safe-delete (zero-dependency Node.js recycle-bin guard), local-git-backup, dual-track interaction-audit, project-cleanup, api-integration, session-handoff, and tiered ui-proposal-visuals.",
+  "version": "1.3.0",
+  "description": "Cross-agent on-demand skills collection pairing with ai-coding-starter-kit: safe-delete (zero-dependency Node.js recycle-bin guard), local-git-backup, dual-track interaction-audit, project-cleanup, api-integration, session-handoff, tiered ui-proposal-visuals, and ui-copy-trim.",
   "type": "module",
   "license": "MIT",
   "author": "mmingji",
@@ -26,6 +26,8 @@
     "workflow",
     "ui-proposal",
     "visual-comparison",
+    "ui-copy-trim",
+    "microcopy",
     "antigravity",
     "dsh",
     "deepseek-harness",

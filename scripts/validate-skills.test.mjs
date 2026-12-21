@@ -2,7 +2,7 @@
  * ai-coding-skills 仓库结构与元数据自动校验测试（零外部依赖，基于 node:test）
  *
  * 职责：
- * 1. 确保全部 7 个核心技能目录及 SKILL.md 存在且采用 UTF-8 无 BOM 编码；
+ * 1. 确保全部 8 个核心技能目录及 SKILL.md 存在且采用 UTF-8 无 BOM 编码；
  * 2. 校验每个 SKILL.md 的 YAML Frontmatter 合规，name 与目录名严格一致，description 非空；
  * 3. 校验带脚本技能 safe-delete 的运行脚本与保护样例文件完整；
  * 4. 校验关键契约（如 interaction-audit 双轨只读声明）与文档无未替换占位符。
@@ -25,6 +25,7 @@ const EXPECTED_SKILLS = [
   "project-cleanup",
   "safe-delete",
   "session-handoff",
+  "ui-copy-trim",
   "ui-proposal-visuals",
 ];
 
@@ -55,7 +56,7 @@ function hasUtf8Bom(filePath) {
   return buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
 }
 
-test("skills/ 目录完整包含全部 7 个约定技能", () => {
+test("skills/ 目录完整包含全部 8 个约定技能", () => {
   assert.equal(fs.existsSync(SKILLS_DIR), true, "缺少 skills/ 目录");
   const actual = fs
     .readdirSync(SKILLS_DIR, { withFileTypes: true })
@@ -125,6 +126,18 @@ test("ui-proposal-visuals 保持按体量分级出图与精准渲染核心契约
   assert.ok(content.includes("HTML + CSS + 内联 SVG"), "ui-proposal-visuals 必须明确精准渲染红线");
 });
 
+test("ui-copy-trim 保持 8 条删减准则与存量两拍审查核心契约", () => {
+  const content = fs.readFileSync(
+    path.join(SKILLS_DIR, "ui-copy-trim", "SKILL.md"),
+    "utf8",
+  );
+  assert.ok(content.includes("8 条删减准则"), "ui-copy-trim 必须包含 8 条删减准则");
+  assert.ok(content.includes("不写实现口径"), "ui-copy-trim 必须禁止界面输出实现口径长句");
+  assert.ok(content.includes("第一拍"), "ui-copy-trim 必须包含第一拍只读审查");
+  assert.ok(content.includes("第二拍"), "ui-copy-trim 必须包含第二拍确认落地");
+  assert.ok(content.includes("行为与数据结果断言"), "ui-copy-trim 必须包含测试断言解耦要求");
+});
+
 test("根目录双语文档与引导提示词存在、无 BOM 且不含占位链接", () => {
   for (const docName of ["README.md", "README.en.md", "SETUP-PROMPT.md", "CHANGELOG.md", "CONTRIBUTING.md"]) {
     const docPath = path.join(REPO_ROOT, docName);
@@ -136,6 +149,7 @@ test("根目录双语文档与引导提示词存在、无 BOM 且不含占位链
   const setupPrompt = fs.readFileSync(path.join(REPO_ROOT, "SETUP-PROMPT.md"), "utf8");
   assert.ok(setupPrompt.includes("safe-delete"), "SETUP-PROMPT.md 必须涵盖 safe-delete 实填与验证指引");
   assert.ok(setupPrompt.includes("ui-proposal-visuals"), "SETUP-PROMPT.md 必须涵盖 ui-proposal-visuals 常驻触发钩子指引");
+  assert.ok(setupPrompt.includes("ui-copy-trim"), "SETUP-PROMPT.md 必须涵盖 ui-copy-trim 安装与常驻触发钩子指引");
   assert.ok(setupPrompt.includes("session-handoff"), "SETUP-PROMPT.md 必须涵盖 session-handoff 可选常驻钩子指引");
   for (const readmeName of ["README.md", "README.en.md"]) {
     const readmeContent = fs.readFileSync(path.join(REPO_ROOT, readmeName), "utf8");
