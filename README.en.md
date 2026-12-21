@@ -43,7 +43,7 @@ Modern AI coding agents load Skills via **Progressive Disclosure**: only each sk
 | `api-integration` | Read-Only Research + Docs | Exhaustively inventories upstream docs (forbids guesswork keyword searches), tracks revision chains back to earlier specs, maintains a 4-way gap matrix, and prunes integration docs to verified facts with redacted secrets | Third-party API onboarding or upstream spec updates | [`SKILL.md`](./skills/api-integration/SKILL.md) |
 | `session-handoff` | **Strict Read-Only** | Runs live Git checks (`status`, `HEAD`) across involved repos and emits a clean, copy-pasteable 5-section handoff prompt for starting a fresh conversation | Milestone closeout, heavy context, or cross-day resumption | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
 | `ui-proposal-visuals` | **Read-Only + Visual Proposal** | **Scope-tiered visual UI proposals**: scales visuals by scope — L1 local micro-tweaks (compact inline card with zoom + 1:1 context; attaches a static preview screenshot in chat when delivered via non-inline board/page), L2 page-level redesigns (side-by-side multi-screen board), L3 full UI overhauls (interactive multi-page prototype) — enforcing crisp HTML/CSS/SVG over blurry image generation and zero code edits before approval | Any UI, palette, icon, layout, or redesign proposal | [`SKILL.md`](./skills/ui-proposal-visuals/SKILL.md) |
-| `ui-copy-trim` | Two-phase Read/Write (Confirm Edits) | **UI copy trimming & audit**: 8 microcopy pruning rules (name actions instead of describing features, omit implementation/storage/demo boilerplate, keep only critical irreversible consequences, avoid repeating headings, replace prose with controls) plus a two-phase audit for existing screens (read-only Before/After table + affected test inventory first, then minimal edits and decoupling brittle copy assertions into behavioral assertions) | Writing/revising UI copy, trimming existing explanatory prose, or decoupling copy-locked tests | [`SKILL.md`](./skills/ui-copy-trim/SKILL.md) |
+| `ui-copy-trim` | Two-phase Read/Write (Confirm Edits) | **UI copy trimming & audit**: 8 microcopy pruning rules (name actions instead of describing features, omit implementation/storage/demo boilerplate, keep only critical irreversible consequences, avoid repeating headings, replace prose with controls) plus a two-phase audit for existing screens (read-only Markdown Before/After table — pairing with `ui-proposal-visuals` visual comparison on demand when removing whole containers or shifting layout whitespace — plus affected test inventory first, then minimal edits and decoupling brittle copy assertions into behavioral assertions) | Writing/revising UI copy, trimming existing explanatory prose, or decoupling copy-locked tests | [`SKILL.md`](./skills/ui-copy-trim/SKILL.md) |
 
 ---
 
@@ -139,6 +139,10 @@ npm test
 ### 5. `ui-proposal-visuals` — Scope-Tiered Visual UI Proposals
 
 ![ui-proposal-visuals Scope-Tiered Visual Flow](./assets/ui-proposal-visuals-flow.png)
+
+### 6. `ui-copy-trim` — UI Copy Trimming & Two-Phase Audit
+
+![ui-copy-trim UI Copy Trimming & Audit Flow](./assets/ui-copy-trim-flow.png)
 
 ---
 

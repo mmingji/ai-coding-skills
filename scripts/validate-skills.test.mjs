@@ -92,6 +92,7 @@ test("safe-delete 技能脚本、测试与全部视觉流程图资产完整", ()
     path.join(REPO_ROOT, "assets", "api-integration-flow.png"),
     path.join(REPO_ROOT, "assets", "backup-handoff-flow.png"),
     path.join(REPO_ROOT, "assets", "ui-proposal-visuals-flow.png"),
+    path.join(REPO_ROOT, "assets", "ui-copy-trim-flow.png"),
     path.join(REPO_ROOT, "assets", "repo-layout.png"),
   ];
   for (const filePath of required) {
@@ -154,6 +155,7 @@ test("根目录双语文档与引导提示词存在、无 BOM 且不含占位链
   for (const readmeName of ["README.md", "README.en.md"]) {
     const readmeContent = fs.readFileSync(path.join(REPO_ROOT, readmeName), "utf8");
     assert.ok(readmeContent.includes("ui-proposal-visuals-flow.png"), `${readmeName} 必须引用 ui-proposal-visuals-flow.png`);
+    assert.ok(readmeContent.includes("ui-copy-trim-flow.png"), `${readmeName} 必须引用 ui-copy-trim-flow.png`);
     assert.ok(readmeContent.includes("repo-layout.png"), `${readmeName} 必须引用 repo-layout.png`);
   }
 });
