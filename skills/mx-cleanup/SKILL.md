@@ -1,6 +1,6 @@
 ---
 name: mx-cleanup
-description: 仅限用户显式点名调用（如 /mx-cleanup 或明确要求运行 mx-cleanup）：分两拍推进全项目清理——先只读扫描无用文件、死代码、过时注释与失真文档输出分级清单，确认后经 safe-delete 清理并实跑验证；日常单文件重构、局部删代码或顺手改注释切勿自动触发。
+description: 全项目两拍清理：先只读扫描无用文件、死代码、过时注释与失真文档出清单，确认后经 safe-delete 清理并实跑验证。仅限用户显式点名调用（如 /mx-cleanup），日常单文件重构、局部删代码或顺手改注释切勿自动触发。
 disable-model-invocation: true
 ---
 

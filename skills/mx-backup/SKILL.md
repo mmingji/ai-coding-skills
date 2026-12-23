@@ -1,6 +1,6 @@
 ---
 name: mx-backup
-description: 仅限用户显式点名调用（如 /mx-backup 或明确要求运行 mx-backup）：本地备份、打包或归档 Git 项目，校验工作区后用 git bundle 打包完整历史，并盘点 .gitignore 素材与敏感文件加密提醒；常规 git commit、状态查看或日常开发切勿自动触发。
+description: 纯本地 Git 打包与素材归档：校验工作区后用 git bundle 打包完整历史，盘点 .gitignore 素材与敏感文件加密提醒。仅限用户显式点名调用（如 /mx-backup），常规 git commit、状态查看或日常开发切勿自动触发。
 disable-model-invocation: true
 ---
 
