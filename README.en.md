@@ -15,7 +15,7 @@
 
 A **cross-agent collection of on-demand Agent Skills**, maintained as **Layer 2 (Progressive Disclosure)** alongside [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit).
 
-It bundles a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), local `git bundle` archiving (`local-git-backup`), a dual-track read-only UX & domain audit (`interaction-audit`), two-phase repo cleanup (`project-cleanup`), upstream API integration auditing (`api-integration`), standardized five-section session handoffs (`session-handoff`), scope-tiered visual UI proposal comparisons (`ui-proposal-visuals`), and minimal UI microcopy trimming & audit (`ui-copy-trim`).
+It bundles 4 auto-triggered rule-bound guardrails — a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), standardized five-section session handoffs (`session-handoff`), scope-tiered visual UI proposal comparisons (`ui-proposal-visuals`), and minimal UI microcopy trimming & audit (`ui-copy-trim`) — alongside 4 manual-only `mx-*` heavy workflows (`disable-model-invocation: true`): local `git bundle` archiving (`mx-backup`), dual-track read-only UX & domain audit (`mx-audit`), two-phase repo cleanup (`mx-cleanup`), and upstream API integration auditing (`mx-api`).
 
 Compatible with **Antigravity, DSH (DeepSeek Harness), Claude Code, Codex, Cursor**, and any tool discovering `skills/<skill-name>/SKILL.md`.
 
@@ -34,16 +34,18 @@ Modern AI coding agents load Skills via **Progressive Disclosure**: only each sk
 
 ## The 8 Included Skills
 
-| Skill | Access Level | Core Capability & Boundaries | When to Trigger | Source |
-| --- | --- | --- | --- | --- |
-| `safe-delete` | Write (Recycle Bin + 6 Circuit Breakers) | Zero-dependency Node.js guard (`plan` / `apply` / `trash`) enforcing workspace jail, anti-symlink traversal, `.git`/`.env`/key protection, SHA-256 plan tokens, and OS recycle bin (fails closed; never falls back to permanent deletion) | Mandatory for any file or folder deletion | [`SKILL.md`](./skills/safe-delete/SKILL.md) · [`safe-delete.mjs`](./skills/safe-delete/scripts/safe-delete.mjs) |
-| `local-git-backup` | Read-only check + archive | Verifies working tree cleanliness, creates & verifies a full `git bundle --all`, and audits `.gitignore` assets into irreproducible media, rebuildable caches, and sensitive credentials requiring encryption | Milestone archiving or local cold backup | [`SKILL.md`](./skills/local-git-backup/SKILL.md) |
-| `interaction-audit` | **Strict Read-Only** | **Dual-track audit (reported separately, zero code edits)**:<br>1. **Track A (Code-Verified Bug Sweep)**: traces real multi-step user journeys for state drift, stale data, empty/error conflation, midnight/timezone bugs, cancellation, rollback & concurrency issues with P0/P1/P2 severity and exact file/line citations;<br>2. **Track B (Domain & UX Gap Review)**: steps outside current implementation using the project's domain conventions across Onboarding → Daily Use → Long-Term Retention on 6 dimensions (missing business scenarios + 5 UX baselines), listing Pain Point + Proposal + Scope (`Small`/`Medium`/`Large`) for approval | Post-MVP check, pre-QA sweep, or UX gap review | [`SKILL.md`](./skills/interaction-audit/SKILL.md) |
-| `project-cleanup` | Two-phase Read/Write (Confirm Deletes) | **Phase 1 (Read-Only)**: scans unused files (with confidence tiers), dead code, stale/missing comments, encoding/BOM issues, and drifted docs.<br>**Phase 2 (After Approval)**: deletes only via `safe-delete`, minimizes diff noise, and runs full build/lint/test verification | Post-refactor cleanup or milestone hygiene | [`SKILL.md`](./skills/project-cleanup/SKILL.md) |
-| `api-integration` | Read-Only Research + Docs | Exhaustively inventories upstream docs (forbids guesswork keyword searches), tracks revision chains back to earlier specs, maintains a 4-way gap matrix, and prunes integration docs to verified facts with redacted secrets | Third-party API onboarding or upstream spec updates | [`SKILL.md`](./skills/api-integration/SKILL.md) |
-| `session-handoff` | **Strict Read-Only** | Runs live Git checks (`status`, `HEAD`) across involved repos and emits a clean, copy-pasteable 5-section handoff prompt for starting a fresh conversation | Milestone closeout, heavy context, or cross-day resumption | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
-| `ui-proposal-visuals` | **Read-Only + Visual Proposal** | **Scope-tiered visual UI proposals**: scales visuals by scope — L1 local micro-tweaks (compact inline card with zoom + 1:1 context; attaches a static preview screenshot in chat when delivered via non-inline board/page), L2 page-level redesigns (side-by-side multi-screen board), L3 full UI overhauls (interactive multi-page prototype) — enforcing crisp HTML/CSS/SVG over blurry image generation and zero code edits before approval | Any UI, palette, icon, layout, or redesign proposal | [`SKILL.md`](./skills/ui-proposal-visuals/SKILL.md) |
-| `ui-copy-trim` | Two-phase Read/Write (Confirm Edits) | **UI copy trimming & audit**: 8 microcopy pruning rules (name actions instead of describing features, omit implementation/storage/demo boilerplate, keep only critical irreversible consequences, avoid repeating headings, replace prose with controls) plus a two-phase audit for existing screens (read-only Markdown Before/After table — pairing with `ui-proposal-visuals` visual comparison on demand when removing whole containers or shifting layout whitespace — plus affected test inventory first, then minimal edits and decoupling brittle copy assertions into behavioral assertions) | Writing/revising UI copy, trimming existing explanatory prose, or decoupling copy-locked tests | [`SKILL.md`](./skills/ui-copy-trim/SKILL.md) |
+Split cleanly by invocation mode: **4 auto-triggered guardrails** paired with your always-on `AGENTS.md`, plus **4 manual-only `mx-*` workflows** (prefixed with `mx-` for fast slash-command completion, marked `disable-model-invocation: true` with explicit anti-mis-trigger boundaries).
+
+| Skill | Invocation | Access Level | Core Capability & Boundaries | When to Trigger | Source |
+| --- | --- | --- | --- | --- | --- |
+| `safe-delete` | Auto (Rule-bound) | Write (Recycle Bin + 6 Circuit Breakers) | Zero-dependency Node.js guard (`plan` / `apply` / `trash`) enforcing workspace jail, anti-symlink traversal, `.git`/`.env`/key protection, SHA-256 plan tokens, and OS recycle bin (fails closed; never falls back to permanent deletion) | Mandatory for any file or folder deletion | [`SKILL.md`](./skills/safe-delete/SKILL.md) · [`safe-delete.mjs`](./skills/safe-delete/scripts/safe-delete.mjs) |
+| `session-handoff` | Auto (Rule-bound) | **Strict Read-Only** | Runs live Git checks (`status`, `HEAD`) across involved repos and emits a clean, copy-pasteable 5-section handoff prompt for starting a fresh conversation | Milestone closeout, heavy context, or cross-day resumption | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
+| `ui-proposal-visuals` | Auto (Rule-bound) | **Read-Only + Visual Proposal** | **Scope-tiered visual UI proposals**: scales visuals by scope — L1 local micro-tweaks (compact inline card with zoom + 1:1 context; attaches a static preview screenshot in chat when delivered via non-inline board/page), L2 page-level redesigns (side-by-side multi-screen board), L3 full UI overhauls (interactive multi-page prototype) — enforcing crisp HTML/CSS/SVG over blurry image generation and zero code edits before approval | Any UI, palette, icon, layout, or redesign proposal | [`SKILL.md`](./skills/ui-proposal-visuals/SKILL.md) |
+| `ui-copy-trim` | Auto (Rule-bound) | Two-phase Read/Write (Confirm Edits) | **UI copy trimming & audit**: 8 microcopy pruning rules (name actions instead of describing features, omit implementation/storage/demo boilerplate, keep only critical irreversible consequences, avoid repeating headings, replace prose with controls) plus a two-phase audit for existing screens (read-only Markdown Before/After table — pairing with `ui-proposal-visuals` visual comparison on demand when removing whole containers or shifting layout whitespace — plus affected test inventory first, then minimal edits and decoupling brittle copy assertions into behavioral assertions) | Writing/revising UI copy, trimming existing explanatory prose, or decoupling copy-locked tests | [`SKILL.md`](./skills/ui-copy-trim/SKILL.md) |
+| `mx-backup` | **Manual-only** (`/mx-backup`) | Read-only check + archive | Verifies working tree cleanliness, creates & verifies a full `git bundle --all`, and audits `.gitignore` assets into irreproducible media, rebuildable caches, and sensitive credentials requiring encryption | Milestone archiving or local cold backup | [`SKILL.md`](./skills/mx-backup/SKILL.md) |
+| `mx-audit` | **Manual-only** (`/mx-audit`) | **Strict Read-Only** | **Dual-track audit (reported separately, zero code edits)**:<br>1. **Track A (Code-Verified Bug Sweep)**: traces real multi-step user journeys for state drift, stale data, empty/error conflation, midnight/timezone bugs, cancellation, rollback & concurrency issues with P0/P1/P2 severity and exact file/line citations;<br>2. **Track B (Domain & UX Gap Review)**: steps outside current implementation using the project's domain conventions across Onboarding → Daily Use → Long-Term Retention on 6 dimensions (missing business scenarios + 5 UX baselines), listing Pain Point + Proposal + Scope (`Small`/`Medium`/`Large`) for approval | Post-MVP check, pre-QA sweep, or UX gap review | [`SKILL.md`](./skills/mx-audit/SKILL.md) |
+| `mx-cleanup` | **Manual-only** (`/mx-cleanup`) | Two-phase Read/Write (Confirm Deletes) | **Phase 1 (Read-Only)**: scans unused files (with confidence tiers), dead code, stale/missing comments, encoding/BOM issues, and drifted docs.<br>**Phase 2 (After Approval)**: deletes only via `safe-delete`, minimizes diff noise, and runs full build/lint/test verification | Post-refactor cleanup or milestone hygiene | [`SKILL.md`](./skills/mx-cleanup/SKILL.md) |
+| `mx-api` | **Manual-only** (`/mx-api`) | Read-Only Research + Docs | Exhaustively inventories upstream docs (forbids guesswork keyword searches), tracks revision chains back to earlier specs, maintains a 4-way gap matrix, and prunes integration docs to verified facts with redacted secrets | Third-party API onboarding or upstream spec updates | [`SKILL.md`](./skills/mx-api/SKILL.md) |
 
 ---
 
@@ -120,21 +122,21 @@ npm test
 
 ## Companion Workflow Diagrams
 
-### 1. `interaction-audit` — Dual-Track Read-Only Audit
+### 1. `mx-audit` — Dual-Track Read-Only Audit (Manual-Only)
 
-![interaction-audit Dual-Track Read-Only Flow](./assets/interaction-audit-flow.png)
+![mx-audit Dual-Track Read-Only Flow](./assets/mx-audit-flow.png)
 
-### 2. `project-cleanup` — Two-Phase Cleanup
+### 2. `mx-cleanup` — Two-Phase Cleanup (Manual-Only)
 
-![project-cleanup Two-Phase Cleanup Flow](./assets/project-cleanup-flow.png)
+![mx-cleanup Two-Phase Cleanup Flow](./assets/mx-cleanup-flow.png)
 
-### 3. `api-integration` — Upstream API Audit & Doc Hygiene
+### 3. `mx-api` — Upstream API Audit & Doc Hygiene (Manual-Only)
 
-![api-integration Upstream API Audit Flow](./assets/api-integration-flow.png)
+![mx-api Upstream API Audit Flow](./assets/mx-api-flow.png)
 
-### 4. `local-git-backup` & `session-handoff` — Read-Only Archiving & Handoff
+### 4. `mx-backup` & `session-handoff` — Read-Only Archiving & Handoff
 
-![local-git-backup & session-handoff Flow](./assets/backup-handoff-flow.png)
+![mx-backup & session-handoff Flow](./assets/backup-handoff-flow.png)
 
 ### 5. `ui-proposal-visuals` — Scope-Tiered Visual UI Proposals
 

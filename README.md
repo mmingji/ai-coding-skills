@@ -33,16 +33,18 @@
 
 ## 全部 8 项技能清单
 
-| Skill 名称 | 权限属性 | 核心能力与边界 | 典型触发场景 | 直达文件 |
-| --- | --- | --- | --- | --- |
-| `safe-delete` | 写操作（回收站 + 6 道硬熔断） | 零依赖 Node.js 守护脚本（`plan` / `apply` / `trash`），强制工作区围栏、防软链穿透、保护 `.git`/`.env`/密钥并送入操作系统回收站，无回收站接口时直接中止绝不永久删除 | 任意文件或目录删除时强制触发 | [`SKILL.md`](./skills/safe-delete/SKILL.md) · [`safe-delete.mjs`](./skills/safe-delete/scripts/safe-delete.mjs) |
-| `local-git-backup` | 只读核查 + 打包归档 | 校验工作区洁净度后用 `git bundle` 打包完整提交历史并 `verify` 校验，同时盘点 `.gitignore` 中的不可再生素材、可重建缓存与需加密敏感文件 | 阶段归档、迁移或本地冷备份 | [`SKILL.md`](./skills/local-git-backup/SKILL.md) |
-| `interaction-audit` | **严格只读** | **双轨只读全盘交互巡检（分开汇报、不改代码）**：<br>① **轨道 A（存量排雷）**：按用户多步路径源码取证查状态联动、残留、三态分离、时区、取消回滚与并发，P0/P1/P2 分级附源码依据；<br>② **轨道 B（脱离现状的业务场景与体验缺口审视）**：结合项目行业背景与领域惯例，沿「首次上手 → 日常高频 → 长期留存」从 6 个维度单列遗漏业务场景与体验缺口及改动量级（小/中/大），仅提醒供拍板 | 核心功能跑通后、提测前或评估体验断层 | [`SKILL.md`](./skills/interaction-audit/SKILL.md) |
-| `project-cleanup` | 两拍读写清理（删文件须确认） | **全项目扫一遍**：第一拍只读扫描无用文件、死代码、失真注释、乱码与过时文档并分级汇报；第二拍确认后经 `safe-delete` 清理并实跑全套验证 | 大重构收尾、阶段合并或清理代码债 | [`SKILL.md`](./skills/project-cleanup/SKILL.md) |
-| `api-integration` | 只读调研 + 建档 | **上游对接与调研**：全量通扫上游文档（禁猜名检索冒充全量）、修订溯源、维护四类差异对照表（双方都有 / 上游有我方未接 / 我方有上游没有 / 都没有）并定期瘦身《对接说明》 | 接入第三方 API 或上游对接包更新 | [`SKILL.md`](./skills/api-integration/SKILL.md) |
-| `session-handoff` | **严格只读** | **会话交接开场白**：实测核对相关仓库路径、分支、最新提交与洁净度，输出简洁可粘贴的标准五段式新会话开场白 | 长会话收口、上下文变重或跨天切主题 | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
-| `ui-proposal-visuals` | **只读调研 + 可视化提案** | **界面方案按体量分级出图**：按 L1 局部微调（紧凑局部对比卡，含放大与 1:1 实景；非内嵌画板/独立页交付时正文附对比截图）/ L2 页面级改造（多方案完整设备屏展板）/ L3 体系级重构（可交互多页完整原型）出图供拍板，明确精准 HTML+CSS+SVG 与生图边界，拍板前不改业务代码 | 任意界面、配色、图标、布局优化或 UI 重构提案时 | [`SKILL.md`](./skills/ui-proposal-visuals/SKILL.md) |
-| `ui-copy-trim` | 两拍读写审查（改前须确认） | **界面文案瘦身与审查**：内置界面文案 8 条删减准则（直接命名动作、不写实现口径与后台机制、只留关键不可逆后果、不复读标题、用控件替代说明段落等）；存量清理走第一拍只读扫描输出「改前/改后」Markdown 对照表（删整块说明容器或影响留白时按需联动 `ui-proposal-visuals` 附对比图）与受影响测试清单，确认后第二拍最小改动落地并将脆弱字面断言迁移为行为与数据结果断言 | 编写/改版 UI 文案、存量说明文字瘦身或解耦文案脆弱断言时 | [`SKILL.md`](./skills/ui-copy-trim/SKILL.md) |
+按触发机制分为两类：**4 项规则联动自动触发技能**（日常由全局 `AGENTS.md` 或场景自动兜底）与 **4 项 `mx-*` 仅手动触发技能**（统一 `mx-` 前缀便于斜杠补全，头部均设 `disable-model-invocation: true` 并在描述写明反向防误触边界，仅显式点名调用）。
+
+| Skill 名称 | 触发方式 | 权限属性 | 核心能力与边界 | 典型触发场景 | 直达文件 |
+| --- | --- | --- | --- | --- | --- |
+| `safe-delete` | 自动触发（规则绑定） | 写操作（回收站 + 6 道硬熔断） | 零依赖 Node.js 守护脚本（`plan` / `apply` / `trash`），强制工作区围栏、防软链穿透、保护 `.git`/`.env`/密钥并送入操作系统回收站，无回收站接口时直接中止绝不永久删除 | 任意文件或目录删除时强制触发 | [`SKILL.md`](./skills/safe-delete/SKILL.md) · [`safe-delete.mjs`](./skills/safe-delete/scripts/safe-delete.mjs) |
+| `session-handoff` | 自动触发（规则绑定） | **严格只读** | **会话交接开场白**：实测核对相关仓库路径、分支、最新提交与洁净度，输出简洁可粘贴的标准五段式新会话开场白 | 长会话收口、上下文变重或跨天切主题 | [`SKILL.md`](./skills/session-handoff/SKILL.md) |
+| `ui-proposal-visuals` | 自动触发（规则绑定） | **只读调研 + 可视化提案** | **界面方案按体量分级出图**：按 L1 局部微调（紧凑局部对比卡，含放大与 1:1 实景；非内嵌画板/独立页交付时正文附对比截图）/ L2 页面级改造（多方案完整设备屏展板）/ L3 体系级重构（可交互多页完整原型）出图供拍板，明确精准 HTML+CSS+SVG 与生图边界，拍板前不改业务代码 | 任意界面、配色、图标、布局优化或 UI 重构提案时 | [`SKILL.md`](./skills/ui-proposal-visuals/SKILL.md) |
+| `ui-copy-trim` | 自动触发（规则绑定） | 两拍读写审查（改前须确认） | **界面文案瘦身与审查**：内置界面文案 8 条删减准则（直接命名动作、不写实现口径与后台机制、只留关键不可逆后果、不复读标题、用控件替代说明段落等）；存量清理走第一拍只读扫描输出「改前/改后」Markdown 对照表（删整块说明容器或影响留白时按需联动 `ui-proposal-visuals` 附对比图）与受影响测试清单，确认后第二拍最小改动落地并将脆弱字面断言迁移为行为与数据结果断言 | 编写/改版 UI 文案、存量说明文字瘦身或解耦文案脆弱断言时 | [`SKILL.md`](./skills/ui-copy-trim/SKILL.md) |
+| `mx-backup` | **仅手动触发**（`/mx-backup`） | 只读核查 + 打包归档 | 校验工作区洁净度后用 `git bundle` 打包完整提交历史并 `verify` 校验，同时盘点 `.gitignore` 中的不可再生素材、可重建缓存与需加密敏感文件 | 阶段归档、迁移或本地冷备份 | [`SKILL.md`](./skills/mx-backup/SKILL.md) |
+| `mx-audit` | **仅手动触发**（`/mx-audit`） | **严格只读** | **双轨只读全盘交互巡检（分开汇报、不改代码）**：<br>① **轨道 A（存量排雷）**：按用户多步路径源码取证查状态联动、残留、三态分离、时区、取消回滚与并发，P0/P1/P2 分级附源码依据；<br>② **轨道 B（脱离现状的业务场景与体验缺口审视）**：结合项目行业背景与领域惯例，沿「首次上手 → 日常高频 → 长期留存」从 6 个维度单列遗漏业务场景与体验缺口及改动量级（小/中/大），仅提醒供拍板 | 核心功能跑通后、提测前或评估体验断层 | [`SKILL.md`](./skills/mx-audit/SKILL.md) |
+| `mx-cleanup` | **仅手动触发**（`/mx-cleanup`） | 两拍读写清理（删文件须确认） | **全项目扫一遍**：第一拍只读扫描无用文件、死代码、失真注释、乱码与过时文档并分级汇报；第二拍确认后经 `safe-delete` 清理并实跑全套验证 | 大重构收尾、阶段合并或清理代码债 | [`SKILL.md`](./skills/mx-cleanup/SKILL.md) |
+| `mx-api` | **仅手动触发**（`/mx-api`） | 只读调研 + 建档 | **上游对接与调研**：全量通扫上游文档（禁猜名检索冒充全量）、修订溯源、维护四类差异对照表（双方都有 / 上游有我方未接 / 我方有上游没有 / 都没有）并定期瘦身《对接说明》 | 接入第三方 API 或上游对接包更新 | [`SKILL.md`](./skills/mx-api/SKILL.md) |
 
 ---
 
@@ -97,7 +99,7 @@ cp -R ./skills/* "$HOME/.agents/skills/"
 
 ### 3. 强烈建议：在全局 `AGENTS.md` 中保留四条轻量触发钩子
 
-因为 Skills 采用渐进式按需加载，用户主动说出关键词（如“全盘交互巡检”“全项目扫一遍”）时 AI 会自动翻阅对应 `SKILL.md`；但以下四类场景属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）中保留简短常驻钩子：
+因为 Skills 采用渐进式按需加载，4 项重型阶段任务已收敛为 `mx-*` **仅手动触发**（敲 `/mx` 即可按需显式点名：`mx-backup`、`mx-audit`、`mx-cleanup`、`mx-api`）；而另外四类属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）中保留简短常驻钩子：
 
 1. **强制拉起 `safe-delete`**：明确所有文件与目录删除均须经全局 `safe-delete` 技能走回收站与熔断执行（禁裸用 `Remove-Item`/`rm`/`del`/`rd`）；
 2. **界面方案必带图（`ui-proposal-visuals`）**：涉及界面、配色、图标、组件或布局的优化与改版方案，统一按改动体量附可视化对比图或交互原型，不只给纯文字（若在启用 `open-artifacts` 插件的 DSH 中使用，建议在 `~/.dsh/AGENTS.md` 写明“先按 `ui-proposal-visuals` 定体量与内容，再由 `open-artifacts` 画板承载呈现，L1 同时在正文附 `snapshot` 截图”，避免两套技能路由抢跑）；
@@ -160,21 +162,21 @@ npm test
 
 ## 其他核心技能执行流程图
 
-### 1. `interaction-audit`：双轨只读交互巡检
+### 1. `mx-audit`：双轨只读交互巡检（仅手动触发）
 
-![interaction-audit 双轨只读交互巡检流程图](./assets/interaction-audit-flow.png)
+![mx-audit 双轨只读交互巡检流程图](./assets/mx-audit-flow.png)
 
-### 2. `project-cleanup`：两拍全项目清理
+### 2. `mx-cleanup`：两拍全项目清理（仅手动触发）
 
-![project-cleanup 两拍全项目清理流程图](./assets/project-cleanup-flow.png)
+![mx-cleanup 两拍全项目清理流程图](./assets/mx-cleanup-flow.png)
 
-### 3. `api-integration`：上游对接与调研
+### 3. `mx-api`：上游对接与调研（仅手动触发）
 
-![api-integration 上游对接与调研流程图](./assets/api-integration-flow.png)
+![mx-api 上游对接与调研流程图](./assets/mx-api-flow.png)
 
-### 4. `local-git-backup` 与 `session-handoff`：只读归档与交接
+### 4. `mx-backup` 与 `session-handoff`：只读归档与交接
 
-![local-git-backup 与 session-handoff 只读归档与交接流程图](./assets/backup-handoff-flow.png)
+![mx-backup 与 session-handoff 只读归档与交接流程图](./assets/backup-handoff-flow.png)
 
 ### 5. `ui-proposal-visuals`：界面方案按体量分级出图
 

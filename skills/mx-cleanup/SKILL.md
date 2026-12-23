@@ -1,6 +1,7 @@
 ---
-name: project-cleanup
-description: 当用户要求「全项目扫一遍」「全项目清理」「清理死代码、无用文件与过时注释」或大重构收尾清债时触发：分两拍推进——先只读扫描输出分级清单，确认后经 safe-delete 清理文件并精炼代码注释与文档口径，最后实跑验证。
+name: mx-cleanup
+description: 仅限用户显式点名调用（如 /mx-cleanup 或明确要求运行 mx-cleanup）：分两拍推进全项目清理——先只读扫描无用文件、死代码、过时注释与失真文档输出分级清单，确认后经 safe-delete 清理并实跑验证；日常单文件重构、局部删代码或顺手改注释切勿自动触发。
+disable-model-invocation: true
 ---
 
 # 全项目清理流程（全项目扫一遍）

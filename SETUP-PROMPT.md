@@ -23,9 +23,9 @@
 ### 第二步：一次性极简确认（完成后停下等我答复）
 
 基于第一步实测结果，一次性只问我以下 4 项（每项给出推荐默认）：
-1. **安装范围**：安装全部 8 项技能（推荐），还是只勾选其中几项？（注：`project-cleanup` 的第二拍删文件依赖 `safe-delete`）
+1. **安装范围**：安装全部 8 项技能（推荐：4 项规则联动自动触发 + 4 项 `mx-*` 仅手动触发），还是只勾选其中几项？（注：`mx-cleanup` 的第二拍删文件依赖 `safe-delete`）
 2. **安装位置**：安装到全局技能目录（推荐，跨项目生效）还是仅当前某个项目的 `.agents/skills/`？
-3. **可选本地偏好**：若安装 `local-git-backup`，是否希望在本机副本里写入一个常用的本地备份根目录（如 `D:\Backups\git` 或 `~/Backups/git`），还是每次运行时临时指定？
+3. **可选本地偏好**：若安装 `mx-backup`，是否希望在本机副本里写入一个常用的本地备份根目录（如 `D:\Backups\git` 或 `~/Backups/git`），还是每次运行时临时指定？
 4. **常驻触发钩子（仅在我未配置 `ai-coding-starter-kit` 且全局规约尚无相关条款时询问）**：因为 Skills 采用按需加载，是否允许你在我现有的全局规则文件末尾**增量追加**下面这 4 行轻量钩子（绝不覆写我原有条款）？
    - **文件与目录删除红线**：删除既有源码、正式测试、用户文件或来源不明文件前须先列清单获确认；禁止裸用 `Remove-Item`/`rm`/`del`/`rd`，所有删除统一调用全局 `safe-delete` 技能经回收站与熔断执行。
    - **界面方案按体量带图（推荐）**：涉及界面、配色、图标、组件或布局的优化与改版方案，统一调用全局 `ui-proposal-visuals` 技能按改动体量附可视化对比图或交互原型，不只给纯文字（**若当前为启用 `open-artifacts` 插件的 DSH**：写入 `~/.dsh/AGENTS.md` 时建议细化为“先按 `ui-proposal-visuals` 定体量与对比内容，再由 `open-artifacts` 画板承载呈现，L1 同时在正文附 `snapshot` 截图”，避免两套技能路由抢跑）。
@@ -38,8 +38,8 @@
 1. **零嵌套覆盖安装**：按相对路径逐文件复制到目标技能目录（Windows PowerShell 禁止直接对已存在目标目录执行裸 `Copy-Item <srcDir> <destDir> -Recurse`，防止产生 `safe-delete\safe-delete\` 二级嵌套；若发现历史嵌套旧目录先征得我确认再经 `safe-delete` 清理）。
 2. **仅修改本机安装副本的本地化项**（绝不修改 `<你的 ai-coding-skills 目录>` 仓库源码）：
    - `safe-delete/SKILL.md`：把 `<SKILL_DIR>` 与多平台路径括号说明全部替换为本机真实的 `safe-delete.mjs` 绝对路径，确保后续调用零歧义；
-   - `local-git-backup/SKILL.md` 与 `session-handoff/SKILL.md`：按本机真实操作系统与 Shell 精简无关系统的终端语法提醒（若我指定了常用备份目录，一并写入 `local-git-backup/SKILL.md` 本地副本）；
-   - `interaction-audit`、`project-cleanup`、`api-integration`、`ui-proposal-visuals`、`ui-copy-trim` 保持原样即可。
+   - `mx-backup/SKILL.md` 与 `session-handoff/SKILL.md`：按本机真实操作系统与 Shell 精简无关系统的终端语法提醒（若我指定了常用备份目录，一并写入 `mx-backup/SKILL.md` 本地副本）；
+   - `mx-audit`、`mx-cleanup`、`mx-api`、`ui-proposal-visuals`、`ui-copy-trim` 保持原样即可（若探测到 v1.x 遗留的旧名目录 `local-git-backup`/`interaction-audit`/`project-cleanup`/`api-integration`，先列清单经我确认后再通过 `safe-delete` 移入回收站，避免新旧并存重复）。
 
 ### 第四步：增量写入常驻钩子（仅在我确认后执行）
 

@@ -6,7 +6,7 @@ labels: bug
 ---
 
 ## 涉及的 Skill
-请填写技能名称（如 `safe-delete` / `local-git-backup` / `interaction-audit` / `project-cleanup` / `api-integration` / `session-handoff`）：
+请填写技能名称（如 `safe-delete` / `session-handoff` / `ui-proposal-visuals` / `ui-copy-trim` / `mx-backup` / `mx-audit` / `mx-cleanup` / `mx-api`）：
 
 ## 问题描述
 请简述遇到的问题及实际表现。

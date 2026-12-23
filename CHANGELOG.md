@@ -2,6 +2,18 @@
 
 本文件记录 `ai-coding-skills` 的主要版本演进。
 
+## [2.0.0] - 2026-12-23
+
+### 变更与破坏性更新（技能触发分层与 `mx-*` 重命名）
+- **将 4 项重型低频工作流统一收口为 `mx-*` 前缀并改为仅手动触发**：
+  - `local-git-backup` → **`mx-backup`**
+  - `interaction-audit` → **`mx-audit`**
+  - `project-cleanup` → **`mx-cleanup`**
+  - `api-integration` → **`mx-api`**
+  - 4 项技能头部统一新增 `disable-model-invocation: true`（在支持该字段的客户端如 DSH / Claude Code / Cursor 中不注入自动发现索引，敲 `/mx` 即可快速补全显式点名），同时在 `description` 开头明确「仅限用户显式点名调用」并补充反向排除边界，大幅降低在 Antigravity 等不原生拦截该字段客户端中的日常误触率。
+- **保留 4 项规则联动技能自动触发与原名**：`safe-delete`、`session-handoff`、`ui-proposal-visuals`、`ui-copy-trim` 保持原名且不加 `disable-model-invocation`，继续与全局 `AGENTS.md` 自动兜底联动。
+- **同步资产、文档与自动化契约校验**：重命名 3 张流程图文件（`mx-audit-flow.png`、`mx-cleanup-flow.png`、`mx-api-flow.png`），重绘全部 5 张受影响 2560px 高清图（含 `backup-handoff-flow.png` 与 `repo-layout.png`）；升级 `scripts/validate-skills.test.mjs` 自动断言 4 项 `mx-*` 技能必须带 `disable-model-invocation: true` 且 4 项自动技能不得误加该开关；同步更新双语 README、`SETUP-PROMPT.md`（含旧名目录迁移提醒）、`package.json`（升级至 `2.0.0`）及 Issue 模板。
+
 ## [1.3.0] - 2026-12-21
 
 ### 新增与改进
