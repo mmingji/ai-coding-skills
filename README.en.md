@@ -7,7 +7,7 @@
 <p align="left">
   <a href="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml"><img src="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/Skills-8%20Modular-blue.svg" alt="8 Modular Skills">
+  <img src="https://img.shields.io/badge/Skills-9%20Modular-blue.svg" alt="9 Modular Skills">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18%20(safe--delete)-brightgreen.svg" alt="Node.js >= 18">
   <img src="https://img.shields.io/badge/Dependencies-0-success.svg" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20DSH%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
@@ -15,7 +15,7 @@
 
 A **cross-agent collection of on-demand Agent Skills**, maintained as **Layer 2 (Progressive Disclosure)** alongside [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit).
 
-It bundles 4 auto-triggered rule-bound guardrails — a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), standardized five-section session handoffs (`session-handoff`), scope-tiered visual UI proposal comparisons (`ui-proposal-visuals`), and minimal UI microcopy trimming & audit (`ui-copy-trim`) — alongside 4 manual-only `mx-*` heavy workflows (`disable-model-invocation: true`): local `git bundle` archiving (`mx-backup`), dual-track read-only UX & domain audit (`mx-audit`), two-phase repo cleanup (`mx-cleanup`), and upstream API integration auditing (`mx-api`).
+It bundles 4 auto-triggered rule-bound guardrails — a zero-dependency Node.js recycle-bin deletion guard (`safe-delete`), standardized five-section session handoffs (`session-handoff`), scope-tiered visual UI proposal comparisons (`ui-proposal-visuals`), and minimal UI microcopy trimming & audit (`ui-copy-trim`) — alongside 5 manual-only `mx-*` heavy workflows (`disable-model-invocation: true`): local `git bundle` archiving (`mx-backup`), dual-track read-only UX & domain audit (`mx-audit`), two-phase repo cleanup (`mx-cleanup`), upstream API integration auditing (`mx-swagger`), and agent-instruction code-ification & prose pruning (`mx-noprose`).
 
 Compatible with **Antigravity, DSH (DeepSeek Harness), Claude Code, Codex, Cursor**, and any tool discovering `skills/<skill-name>/SKILL.md`.
 
@@ -28,13 +28,13 @@ Compatible with **Antigravity, DSH (DeepSeek Harness), Claude Code, Codex, Curso
 Modern AI coding agents load Skills via **Progressive Disclosure**: only each skill's `name` and one-line `description` stay in the session index, and the full `SKILL.md` instructions are loaded only when relevant. Keeping script-backed tools and deep specialty workflows here ensures:
 
 - Your always-on `AGENTS.md` stays short and sharp without instruction dilution;
-- Cloning one repository installs all 8 reusable skills offline with zero external npm dependencies or Git submodule friction.
+- Cloning one repository installs all 9 reusable skills offline with zero external npm dependencies or Git submodule friction.
 
 ---
 
-## The 8 Included Skills
+## The 9 Included Skills
 
-Split cleanly by invocation mode: **4 auto-triggered guardrails** paired with your always-on `AGENTS.md`, plus **4 manual-only `mx-*` workflows** (prefixed with `mx-` for fast slash-command completion, marked `disable-model-invocation: true` with explicit anti-mis-trigger boundaries).
+Split cleanly by invocation mode: **4 auto-triggered guardrails** paired with your always-on `AGENTS.md`, plus **5 manual-only `mx-*` workflows** (prefixed with `mx-` for fast slash-command completion, marked `disable-model-invocation: true` with explicit anti-mis-trigger boundaries).
 
 | Skill | Invocation | Access Level | Core Capability & Boundaries | When to Trigger | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -45,13 +45,14 @@ Split cleanly by invocation mode: **4 auto-triggered guardrails** paired with yo
 | `mx-backup` | **Manual-only** (`/mx-backup`) | Read-only check + archive | Verifies working tree cleanliness, creates & verifies a full `git bundle --all`, and audits `.gitignore` assets into irreproducible media, rebuildable caches, and sensitive credentials requiring encryption | Milestone archiving or local cold backup | [`SKILL.md`](./skills/mx-backup/SKILL.md) |
 | `mx-audit` | **Manual-only** (`/mx-audit`) | **Strict Read-Only** | **Dual-track audit (reported separately, zero code edits)**:<br>1. **Track A (Code-Verified Bug Sweep)**: traces real multi-step user journeys for state drift, stale data, empty/error conflation, midnight/timezone bugs, cancellation, rollback & concurrency issues with P0/P1/P2 severity and exact file/line citations;<br>2. **Track B (Domain & UX Gap Review)**: steps outside current implementation using the project's domain conventions across Onboarding → Daily Use → Long-Term Retention on 6 dimensions (missing business scenarios + 5 UX baselines), listing Pain Point + Proposal + Scope (`Small`/`Medium`/`Large`) for approval | Post-MVP check, pre-QA sweep, or UX gap review | [`SKILL.md`](./skills/mx-audit/SKILL.md) |
 | `mx-cleanup` | **Manual-only** (`/mx-cleanup`) | Two-phase Read/Write (Confirm Deletes) | **Phase 1 (Read-Only)**: scans unused files (with confidence tiers), dead code, stale/missing comments, encoding/BOM issues, and drifted docs.<br>**Phase 2 (After Approval)**: deletes only via `safe-delete`, minimizes diff noise, and runs full build/lint/test verification | Post-refactor cleanup or milestone hygiene | [`SKILL.md`](./skills/mx-cleanup/SKILL.md) |
-| `mx-api` | **Manual-only** (`/mx-api`) | Read-Only Research + Docs | Exhaustively inventories upstream docs (forbids guesswork keyword searches), tracks revision chains back to earlier specs, maintains a 4-way gap matrix, and prunes integration docs to verified facts with redacted secrets | Third-party API onboarding or upstream spec updates | [`SKILL.md`](./skills/mx-api/SKILL.md) |
+| `mx-swagger` | **Manual-only** (`/mx-swagger`) | Read-Only Research + Docs | Exhaustively inventories upstream docs (forbids guesswork keyword searches), tracks revision chains back to earlier specs, maintains a 4-way gap matrix, and prunes integration docs to verified facts with redacted secrets | Third-party API onboarding or upstream spec updates | [`SKILL.md`](./skills/mx-swagger/SKILL.md) |
+| `mx-noprose` | **Manual-only** (`/mx-noprose`) | Two-phase Read/Write (Guard Before Delete) | **Rule-to-code & instruction pruning**: audits `AGENTS.md` / Skills / `docs/**`, encodes mechanically enforceable rules into types, lints, static guard tests, or verification scripts (with red-test negative verification first), removes duplicated prose & stale process ledgers via `safe-delete`, eliminates double-written baseline numbers, and moves human decision archives off the AI hot path | Bloated agent rules/docs, recurring prose reminders, or AI context hygiene | [`SKILL.md`](./skills/mx-noprose/SKILL.md) |
 
 ---
 
 ## Quick Installation
 
-`safe-delete` requires **Node.js `>= 18`** (zero third-party dependencies). The other 7 skills are pure Markdown workflows.
+`safe-delete` requires **Node.js `>= 18`** (zero third-party dependencies). The other 8 skills are pure Markdown workflows.
 
 ```bash
 git clone https://github.com/mmingji/ai-coding-skills.git
@@ -112,7 +113,7 @@ cp -R ./skills/* "$HOME/.agents/skills/"
 
 ### Verification
 
-Run the zero-dependency test suite (validating all 8 `SKILL.md` manifests plus full `safe-delete` circuit breakers and live Windows/macOS recycle-bin tests):
+Run the zero-dependency test suite (validating all 9 `SKILL.md` manifests plus full `safe-delete` circuit breakers and live Windows/macOS recycle-bin tests):
 
 ```bash
 npm test
@@ -130,19 +131,23 @@ npm test
 
 ![mx-cleanup Two-Phase Cleanup Flow](./assets/mx-cleanup-flow.png)
 
-### 3. `mx-api` — Upstream API Audit & Doc Hygiene (Manual-Only)
+### 3. `mx-swagger` — Upstream API Audit & Doc Hygiene (Manual-Only)
 
-![mx-api Upstream API Audit Flow](./assets/mx-api-flow.png)
+![mx-swagger Upstream API Audit Flow](./assets/mx-swagger-flow.png)
 
-### 4. `mx-backup` & `session-handoff` — Read-Only Archiving & Handoff
+### 4. `mx-noprose` — Rule-to-Code & Instruction Pruning (Manual-Only)
+
+![mx-noprose Rule-to-Code & Instruction Pruning Flow](./assets/mx-noprose-flow.png)
+
+### 5. `mx-backup` & `session-handoff` — Read-Only Archiving & Handoff
 
 ![mx-backup & session-handoff Flow](./assets/backup-handoff-flow.png)
 
-### 5. `ui-proposal-visuals` — Scope-Tiered Visual UI Proposals
+### 6. `ui-proposal-visuals` — Scope-Tiered Visual UI Proposals
 
 ![ui-proposal-visuals Scope-Tiered Visual Flow](./assets/ui-proposal-visuals-flow.png)
 
-### 6. `ui-copy-trim` — UI Copy Trimming & Two-Phase Audit
+### 7. `ui-copy-trim` — UI Copy Trimming & Two-Phase Audit
 
 ![ui-copy-trim UI Copy Trimming & Audit Flow](./assets/ui-copy-trim-flow.png)
 

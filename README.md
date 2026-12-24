@@ -7,7 +7,7 @@
 <p align="left">
   <a href="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml"><img src="https://github.com/mmingji/ai-coding-skills/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/Skills-8%20Modular-blue.svg" alt="8 Modular Skills">
+  <img src="https://img.shields.io/badge/Skills-9%20Modular-blue.svg" alt="9 Modular Skills">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18%20(safe--delete)-brightgreen.svg" alt="Node.js >= 18">
   <img src="https://img.shields.io/badge/Dependencies-0-success.svg" alt="Zero Dependencies">
   <img src="https://img.shields.io/badge/Compatible-Antigravity%20%7C%20DSH%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-blueviolet.svg" alt="Cross-Agent Compatible">
@@ -15,7 +15,7 @@
 
 一套**跨 AI 编程 Agent 通用的按需技能合集（Agent Skills）**，作为 [ai-coding-starter-kit](https://github.com/mmingji/ai-coding-starter-kit) 四层架构中的**第二层（按需加载层）**独立维护。
 
-涵盖安全删除守护脚本（工作区围栏 + 6 道硬熔断 + 校验令牌 + 系统回收站）、纯本地 Git 归档备份、双轨只读交互巡检、两拍全项目清理、上游接口对接调研、标准五段式会话交接开场白、按改动体量分级出图的界面方案可视化提案，以及界面文案瘦身与存量两拍审查。
+涵盖安全删除守护脚本（工作区围栏 + 6 道硬熔断 + 校验令牌 + 系统回收站）、纯本地 Git 归档备份、双轨只读交互巡检、两拍全项目清理、上游接口对接调研、规则代码化与指令瘦身、标准五段式会话交接开场白、按改动体量分级出图的界面方案可视化提案，以及界面文案瘦身与存量两拍审查。
 
 兼容 **Antigravity、DSH（DeepSeek Harness）、Claude Code、Codex、Cursor** 等所有支持标准 `skills/<skill-name>/SKILL.md` 规范的开发工具。
 
@@ -27,13 +27,13 @@
 
 将带脚本工具与低频长流程收口到独立合集仓库后：
 - 全局常驻规约 `AGENTS.md` 得以保持极简聚焦，核心安全红线不被低频细则稀释；
-- 克隆本仓库一次，即可离线装齐全部 8 项跨项目技能（含零依赖安全删除脚本），无需跨多个仓库拼装。
+- 克隆本仓库一次，即可离线装齐全部 9 项跨项目技能（含零依赖安全删除脚本），无需跨多个仓库拼装。
 
 ---
 
-## 全部 8 项技能清单
+## 全部 9 项技能清单
 
-按触发机制分为两类：**4 项规则联动自动触发技能**（日常由全局 `AGENTS.md` 或场景自动兜底）与 **4 项 `mx-*` 仅手动触发技能**（统一 `mx-` 前缀便于斜杠补全，头部均设 `disable-model-invocation: true` 并在描述写明反向防误触边界，仅显式点名调用）。
+按触发机制分为两类：**4 项规则联动自动触发技能**（日常由全局 `AGENTS.md` 或场景自动兜底）与 **5 项 `mx-*` 仅手动触发技能**（统一 `mx-` 前缀便于斜杠补全，头部均设 `disable-model-invocation: true` 并在描述写明反向防误触边界，仅显式点名调用）。
 
 | Skill 名称 | 触发方式 | 权限属性 | 核心能力与边界 | 典型触发场景 | 直达文件 |
 | --- | --- | --- | --- | --- | --- |
@@ -44,13 +44,14 @@
 | `mx-backup` | **仅手动触发**（`/mx-backup`） | 只读核查 + 打包归档 | 校验工作区洁净度后用 `git bundle` 打包完整提交历史并 `verify` 校验，同时盘点 `.gitignore` 中的不可再生素材、可重建缓存与需加密敏感文件 | 阶段归档、迁移或本地冷备份 | [`SKILL.md`](./skills/mx-backup/SKILL.md) |
 | `mx-audit` | **仅手动触发**（`/mx-audit`） | **严格只读** | **双轨只读全盘交互巡检（分开汇报、不改代码）**：<br>① **轨道 A（存量排雷）**：按用户多步路径源码取证查状态联动、残留、三态分离、时区、取消回滚与并发，P0/P1/P2 分级附源码依据；<br>② **轨道 B（脱离现状的业务场景与体验缺口审视）**：结合项目行业背景与领域惯例，沿「首次上手 → 日常高频 → 长期留存」从 6 个维度单列遗漏业务场景与体验缺口及改动量级（小/中/大），仅提醒供拍板 | 核心功能跑通后、提测前或评估体验断层 | [`SKILL.md`](./skills/mx-audit/SKILL.md) |
 | `mx-cleanup` | **仅手动触发**（`/mx-cleanup`） | 两拍读写清理（删文件须确认） | **全项目扫一遍**：第一拍只读扫描无用文件、死代码、失真注释、乱码与过时文档并分级汇报；第二拍确认后经 `safe-delete` 清理并实跑全套验证 | 大重构收尾、阶段合并或清理代码债 | [`SKILL.md`](./skills/mx-cleanup/SKILL.md) |
-| `mx-api` | **仅手动触发**（`/mx-api`） | 只读调研 + 建档 | **上游对接与调研**：全量通扫上游文档（禁猜名检索冒充全量）、修订溯源、维护四类差异对照表（双方都有 / 上游有我方未接 / 我方有上游没有 / 都没有）并定期瘦身《对接说明》 | 接入第三方 API 或上游对接包更新 | [`SKILL.md`](./skills/mx-api/SKILL.md) |
+| `mx-swagger` | **仅手动触发**（`/mx-swagger`） | 只读调研 + 建档 | **上游对接与调研**：全量通扫上游文档（禁猜名检索冒充全量）、修订溯源、维护四类差异对照表（双方都有 / 上游有我方未接 / 我方有上游没有 / 都没有）并定期瘦身《对接说明》 | 接入第三方 API 或上游对接包更新 | [`SKILL.md`](./skills/mx-swagger/SKILL.md) |
+| `mx-noprose` | **仅手动触发**（`/mx-noprose`） | 两拍读写治理（先守护再删文） | **规则代码化与指令瘦身**：盘点 `AGENTS.md` / Skills / `docs/**` 等给 AI 看的非结构化文本，将可机械校验的规则下沉为类型、Lint、静态守护测试或校验脚本并做红灯负向验证，清理重复废话与停更过程台账，去双写并把人类决策留档移出 AI 热路径 | 规则文档膨胀、教训反复重说或治理 AI 上下文热路径 | [`SKILL.md`](./skills/mx-noprose/SKILL.md) |
 
 ---
 
 ## 快速安装
 
-使用 `safe-delete` 脚本需本机已安装 **Node.js `>= 18`**（零第三方 npm 依赖）；其余 7 项为纯 Markdown 工作流，无运行时依赖。
+使用 `safe-delete` 脚本需本机已安装 **Node.js `>= 18`**（零第三方 npm 依赖）；其余 8 项为纯 Markdown 工作流，无运行时依赖。
 
 ### 1. 克隆本仓库
 
@@ -75,7 +76,7 @@ cd ai-coding-skills
 - **全局生效（推荐）**：`~/.agents/skills/`（Windows 为 `%USERPROFILE%\.agents\skills\`，Antigravity、DSH 等主流工具均直接自动发现；DSH 亦支持 `~/.dsh/skills/`）
 - **单项目生效**：`<你的项目根目录>/.agents/skills/`（DSH 亦支持 `<项目根目录>/.dsh/skills/`）
 
-**Windows (PowerShell) 一键安装 / 安全升级全部 8 项到全局**（逐文件按相对路径写入，重复运行升级也不会产生 `safe-delete\safe-delete\` 二级嵌套）：
+**Windows (PowerShell) 一键安装 / 安全升级全部 9 项到全局**（逐文件按相对路径写入，重复运行升级也不会产生 `safe-delete\safe-delete\` 二级嵌套）：
 
 ```powershell
 $src = (Resolve-Path ".\skills").Path
@@ -88,7 +89,7 @@ Get-ChildItem -LiteralPath $src -File -Recurse | ForEach-Object {
 }
 ```
 
-**macOS / Linux 一键安装 / 升级全部 8 项到全局：**
+**macOS / Linux 一键安装 / 升级全部 9 项到全局：**
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
@@ -99,7 +100,7 @@ cp -R ./skills/* "$HOME/.agents/skills/"
 
 ### 3. 强烈建议：在全局 `AGENTS.md` 中保留四条轻量触发钩子
 
-因为 Skills 采用渐进式按需加载，4 项重型阶段任务已收敛为 `mx-*` **仅手动触发**（敲 `/mx` 即可按需显式点名：`mx-backup`、`mx-audit`、`mx-cleanup`、`mx-api`）；而另外四类属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）中保留简短常驻钩子：
+因为 Skills 采用渐进式按需加载，5 项重型阶段任务已收敛为 `mx-*` **仅手动触发**（敲 `/mx` 即可按需显式点名：`mx-backup`、`mx-audit`、`mx-cleanup`、`mx-swagger`、`mx-noprose`）；而另外四类属于**需要 AI 主动遵守或主动提醒**的行为，建议在全局规约文件（如 `~/.gemini/AGENTS.md`、`~/.dsh/AGENTS.md`、`~/.claude/CLAUDE.md` 或 `~/.codex/AGENTS.md`）中保留简短常驻钩子：
 
 1. **强制拉起 `safe-delete`**：明确所有文件与目录删除均须经全局 `safe-delete` 技能走回收站与熔断执行（禁裸用 `Remove-Item`/`rm`/`del`/`rd`）；
 2. **界面方案必带图（`ui-proposal-visuals`）**：涉及界面、配色、图标、组件或布局的优化与改版方案，统一按改动体量附可视化对比图或交互原型，不只给纯文字（若在启用 `open-artifacts` 插件的 DSH 中使用，建议在 `~/.dsh/AGENTS.md` 写明“先按 `ui-proposal-visuals` 定体量与内容，再由 `open-artifacts` 画板承载呈现，L1 同时在正文附 `snapshot` 截图”，避免两套技能路由抢跑）；
@@ -170,19 +171,23 @@ npm test
 
 ![mx-cleanup 两拍全项目清理流程图](./assets/mx-cleanup-flow.png)
 
-### 3. `mx-api`：上游对接与调研（仅手动触发）
+### 3. `mx-swagger`：上游对接与调研（仅手动触发）
 
-![mx-api 上游对接与调研流程图](./assets/mx-api-flow.png)
+![mx-swagger 上游对接与调研流程图](./assets/mx-swagger-flow.png)
 
-### 4. `mx-backup` 与 `session-handoff`：只读归档与交接
+### 4. `mx-noprose`：规则代码化与指令瘦身（仅手动触发）
+
+![mx-noprose 规则代码化与指令瘦身流程图](./assets/mx-noprose-flow.png)
+
+### 5. `mx-backup` 与 `session-handoff`：只读归档与交接
 
 ![mx-backup 与 session-handoff 只读归档与交接流程图](./assets/backup-handoff-flow.png)
 
-### 5. `ui-proposal-visuals`：界面方案按体量分级出图
+### 6. `ui-proposal-visuals`：界面方案按体量分级出图
 
 ![ui-proposal-visuals 界面方案按体量分级出图流程图](./assets/ui-proposal-visuals-flow.png)
 
-### 6. `ui-copy-trim`：界面文案瘦身与审查
+### 7. `ui-copy-trim`：界面文案瘦身与审查
 
 ![ui-copy-trim 界面文案瘦身与审查流程图](./assets/ui-copy-trim-flow.png)
 

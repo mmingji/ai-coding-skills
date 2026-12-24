@@ -2,7 +2,7 @@
  * ai-coding-skills 仓库结构与元数据自动校验测试（零外部依赖，基于 node:test）
  *
  * 职责：
- * 1. 确保全部 8 个核心技能目录及 SKILL.md 存在且采用 UTF-8 无 BOM 编码；
+ * 1. 确保全部 9 个核心技能目录及 SKILL.md 存在且采用 UTF-8 无 BOM 编码；
  * 2. 校验每个 SKILL.md 的 YAML Frontmatter 合规，name 与目录名严格一致，description 非空；
  * 3. 校验带脚本技能 safe-delete 的运行脚本与保护样例文件完整；
  * 4. 校验关键契约（如 mx-audit 双轨只读声明、mx-* 仅手动触发契约）与文档无未替换占位符。
@@ -19,10 +19,11 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const SKILLS_DIR = path.join(REPO_ROOT, "skills");
 
 const EXPECTED_SKILLS = [
-  "mx-api",
   "mx-audit",
   "mx-backup",
   "mx-cleanup",
+  "mx-noprose",
+  "mx-swagger",
   "safe-delete",
   "session-handoff",
   "ui-copy-trim",
@@ -30,10 +31,11 @@ const EXPECTED_SKILLS = [
 ];
 
 const MANUAL_ONLY_SKILLS = new Set([
-  "mx-api",
   "mx-audit",
   "mx-backup",
   "mx-cleanup",
+  "mx-noprose",
+  "mx-swagger",
 ]);
 
 /**
@@ -63,7 +65,7 @@ function hasUtf8Bom(filePath) {
   return buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
 }
 
-test("skills/ 目录完整包含全部 8 个约定技能", () => {
+test("skills/ 目录完整包含全部 9 个约定技能", () => {
   assert.equal(fs.existsSync(SKILLS_DIR), true, "缺少 skills/ 目录");
   const actual = fs
     .readdirSync(SKILLS_DIR, { withFileTypes: true })
@@ -113,7 +115,8 @@ test("safe-delete 技能脚本、测试与全部视觉流程图资产完整", ()
     path.join(REPO_ROOT, "assets", "safe-delete-flow.png"),
     path.join(REPO_ROOT, "assets", "mx-audit-flow.png"),
     path.join(REPO_ROOT, "assets", "mx-cleanup-flow.png"),
-    path.join(REPO_ROOT, "assets", "mx-api-flow.png"),
+    path.join(REPO_ROOT, "assets", "mx-swagger-flow.png"),
+    path.join(REPO_ROOT, "assets", "mx-noprose-flow.png"),
     path.join(REPO_ROOT, "assets", "backup-handoff-flow.png"),
     path.join(REPO_ROOT, "assets", "ui-proposal-visuals-flow.png"),
     path.join(REPO_ROOT, "assets", "ui-copy-trim-flow.png"),
@@ -163,6 +166,18 @@ test("ui-copy-trim 保持 8 条删减准则与存量两拍审查核心契约", (
   assert.ok(content.includes("行为与数据结果断言"), "ui-copy-trim 必须包含测试断言解耦要求");
 });
 
+test("mx-noprose 保持跨 Agent 通用规则代码化、负向验证与安全删除核心契约", () => {
+  const content = fs.readFileSync(
+    path.join(SKILLS_DIR, "mx-noprose", "SKILL.md"),
+    "utf8",
+  );
+  assert.ok(content.includes("第一拍"), "mx-noprose 必须包含第一拍只读盘点");
+  assert.ok(content.includes("第二拍"), "mx-noprose 必须包含第二拍确认落地");
+  assert.ok(content.includes("红灯负向验证"), "mx-noprose 必须要求新守护做红灯负向验证");
+  assert.ok(content.includes("safe-delete"), "mx-noprose 必须声明删文件联动 safe-delete");
+  assert.ok(content.includes("移出 AI 热路径"), "mx-noprose 必须保护人类决策留档");
+});
+
 test("根目录双语文档与引导提示词存在、无 BOM 且不含占位链接", () => {
   for (const docName of ["README.md", "README.en.md", "SETUP-PROMPT.md", "CHANGELOG.md", "CONTRIBUTING.md"]) {
     const docPath = path.join(REPO_ROOT, docName);
@@ -180,7 +195,8 @@ test("根目录双语文档与引导提示词存在、无 BOM 且不含占位链
     const readmeContent = fs.readFileSync(path.join(REPO_ROOT, readmeName), "utf8");
     assert.ok(readmeContent.includes("mx-audit-flow.png"), `${readmeName} 必须引用 mx-audit-flow.png`);
     assert.ok(readmeContent.includes("mx-cleanup-flow.png"), `${readmeName} 必须引用 mx-cleanup-flow.png`);
-    assert.ok(readmeContent.includes("mx-api-flow.png"), `${readmeName} 必须引用 mx-api-flow.png`);
+    assert.ok(readmeContent.includes("mx-swagger-flow.png"), `${readmeName} 必须引用 mx-swagger-flow.png`);
+    assert.ok(readmeContent.includes("mx-noprose-flow.png"), `${readmeName} 必须引用 mx-noprose-flow.png`);
     assert.ok(readmeContent.includes("ui-proposal-visuals-flow.png"), `${readmeName} 必须引用 ui-proposal-visuals-flow.png`);
     assert.ok(readmeContent.includes("ui-copy-trim-flow.png"), `${readmeName} 必须引用 ui-copy-trim-flow.png`);
     assert.ok(readmeContent.includes("repo-layout.png"), `${readmeName} 必须引用 repo-layout.png`);

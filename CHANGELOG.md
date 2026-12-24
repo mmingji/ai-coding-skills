@@ -2,6 +2,13 @@
 
 本文件记录 `ai-coding-skills` 的主要版本演进。
 
+## [2.1.0] - 2026-12-24
+
+### 新增与变更
+- **新增第 9 项跨 Agent 通用技能 `skills/mx-noprose/`（仅手动触发）**：面向 AI 规则、技能与工程规范文档的代码化下沉与指令瘦身。支持通配扫描各主流 Agent 载体（`AGENTS.md`/`CLAUDE.md`/`.agents/skills/**`/`.dsh/skills/**`/`.cursor/rules/**`/`docs/**` 等），采用「第一拍只读盘点四分类（冗余可删与停更过程台账 / 下沉为代码守护 / 去双写与分层留存 / 移出 AI 热路径保护人类决策记忆）→ 第二拍先落守护并做红灯负向验证再删重复说教与安全删除 → 可选轻量对照抽检」的跨 Agent 安全工作流。
+- **重命名 `mx-api` → `mx-swagger`**：语义更贴合接口文档全量盘点与修订溯源场景，保持 `disable-model-invocation: true` 与反向防误触描述不变；同步将流程图更名重绘为 `assets/mx-swagger-flow.png`。
+- **同步视觉资产、双语文档与契约测试**：新增 2560px 高清流程图 `assets/mx-noprose-flow.png`、重绘 `assets/mx-swagger-flow.png` 与 v2.1 `assets/repo-layout.png`（4 自动 + 5 `mx-*` 手动共 9 项技能）；更新 `scripts/validate-skills.test.mjs`、`package.json`（升级至 `2.1.0`）、双语 README、`SETUP-PROMPT.md` 及 Issue 模板。
+
 ## [2.0.0] - 2026-12-23
 
 ### 变更与破坏性更新（技能触发分层与 `mx-*` 重命名）
