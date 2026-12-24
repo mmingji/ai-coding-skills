@@ -1,6 +1,6 @@
 {
   "name": "ai-coding-skills",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Cross-agent on-demand skills collection pairing with ai-coding-starter-kit: 4 auto-triggered guardrails (safe-delete, session-handoff, ui-proposal-visuals, ui-copy-trim) and 5 manual-only mx-* workflows (mx-backup, mx-audit, mx-cleanup, mx-swagger, mx-noprose).",
   "type": "module",
   "license": "MIT",

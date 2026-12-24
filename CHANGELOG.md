@@ -2,6 +2,12 @@
 
 本文件记录 `ai-coding-skills` 的主要版本演进。
 
+## [2.1.1] - 2026-12-24
+
+### 修复与改进
+- **修复 GitHub Actions CI 告警与 macOS 队列超时问题（`.github/workflows/test.yml`）**：将 `actions/checkout` 与 `actions/setup-node` 统一升级至 `@v7`（消除 Node.js 20 废弃告警），新增 `workflow_dispatch` 手动触发入口；Windows 测试矩阵升级为 Node `[22, 24]`，macOS 改为单实例 Node `22` 以降低托管 ARM64 节点容量紧张时的排队超时取消概率。
+- **补强 `mx-cleanup` 文档清理口径**：在 `skills/mx-cleanup/SKILL.md` 第 4 维与双语 README 中明确纳入“识别已被 `git log` 或自动化测试替代的停更/已冻结过程台账，列入拟删除清单待拍板”。
+
 ## [2.1.0] - 2026-12-24
 
 ### 新增与变更
