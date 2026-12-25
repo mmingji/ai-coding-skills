@@ -2,6 +2,16 @@
 
 本文件记录 `ai-coding-skills` 的主要版本演进。
 
+## [2.1.2] - 2026-12-25
+
+### 修复与改进
+- **对齐多技能细节口径与分工边界**：
+  - `skills/ui-copy-trim/SKILL.md` 第 2 条补入“验收指标/目标值（如「要求 ≥N / 目标 N」）不上界面”，与 `ai-coding-starter-kit`《界面规范》二-3 严格一致；
+  - `skills/mx-cleanup/SKILL.md` 一-3 补回“重复注释”清理，并与 `skills/mx-noprose/SKILL.md` 互相写明分工边界（源码债与常规项目文档清理走 `/mx-cleanup`，面向 AI 规则/技能的代码化下沉与热路径瘦身走 `/mx-noprose`）；
+  - `skills/mx-swagger/SKILL.md` 首句明确覆盖 Swagger / OpenAPI 规范文件及各类第三方接口文档包，并在一-2 明确无关模块只记目录、不必通读全文；
+  - `skills/mx-audit/SKILL.md` 前置第 1 条补充纯无界面后端服务的走查侧重点说明。
+- **同步流程图与双语文档**：重绘 2560px 高清流程图 `assets/mx-cleanup-flow.png`（同步补齐“重复注释”与停更/已冻结过程台账盘点），并同步更新双语 README 与 `package.json`（升级至 `2.1.2`）。
+
 ## [2.1.1] - 2026-12-24
 
 ### 修复与改进
